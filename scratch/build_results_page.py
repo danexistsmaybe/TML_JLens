@@ -60,8 +60,8 @@ FIND = [
  ("Every J-lens beats the logit lens on the window metrics and on swaps.", "Those are Jacobian error, overlap and edit error. The AUC gap also favors the J-lens in all three domains, though on python the margin is narrower and the pass@10 gap doesn't separate them."),
 ]
 CAVEATS = [
- "<b>Prompts are unreviewed.</b> The pass@k and swap columns could change after review. Judge prompts on their text, without per-prompt scores, and later changes get logged and rerun.",
- "<b>Stories read positions depart from the paper.</b> Each story has one added token: a pronoun where “ The” would ask the model to name the described thing, otherwise “ The”. Those are judgment calls for you to check. Python implied prompts read at the end of the code, which is closer to the paper.",
+ "<b>Prompts were reviewed after the run.</b> The user reviewed them on their text, without per-prompt scores, on 2026-11-15 and accepted them unchanged, so these numbers stand.",
+ "<b>Stories read positions depart from the paper.</b> Each story has one added token: a pronoun where “ The” would ask the model to name the described thing, otherwise “ The”. The user reviewed these choices and kept them (2026-11-15). Python implied prompts read at the end of the code, which is closer to the paper.",
  "<b>Python evaluate prompts saturate pass@10.</b> Their digit controls are as plausible as the targets, so control rates are high there. The CSV has per-type rows: on test, implied targets reach 37–41% at pass@50 under J-lenses with 0% control, against 13% for the logit lens.",
  "<b>Edit error.</b> The main size moved from 10% to 5% of activation norm before test, because an exact Jacobian already shows 24–33% error at 10%. With real lenses the two sizes give nearly the same error, so this changed little.",
  "<b>Intervals.</b> Paired differences aren't corrected for multiple comparisons. The three seeds' pools overlap, so seed spread understates true variability. Swap intervals rest on 9 templates and are wide, especially on wiki, where templates mostly score all or nothing.",
@@ -102,7 +102,7 @@ page = f"""<title>J-lens Corpus Results</title>
 <style>{css}</style>
 <main>
 <header><h1>Does the J-lens fitting corpus change the interpretation?</h1>
-<p>CS 6501 P10. Preliminary test results for Qwen2.5-0.5B, with unreviewed prompts. Run 2026-11-02.</p></header>
+<p>CS 6501 P10. Preliminary test results for Qwen2.5-0.5B, with prompts reviewed by the user (2026-11-15). Run 2026-11-02.</p></header>
 <section><p class=lede>Weighting or selecting windows by similarity changes the lens and its readouts a lot, but changes little of what the lens retrieves. It recovers a known domain's lens from an unlabeled sample, helps somewhat on a new domain, and does nothing useful within a domain.</p>
 {fig("methods_vs_uniform.png", "Similarity and top-n minus the uniform pool, by domain and metric")}
 <h3>Main findings</h3><ol>{find_html}</ol>
@@ -114,5 +114,5 @@ page = f"""<title>J-lens Corpus Results</title>
 <p class=note>Cells show the mean ± half the 95% bootstrap interval, resampling windows, prompts or templates. Seeded lenses are averaged over 3 seeds. Jacobian error, overlap, KL and edit error average layers 12 and 18. Pass@k takes the best layer in 9–22; gaps are target minus control. Edit error is the median relative error at 5% of activation norm. Lower is better for Jacobian error, control, KL and edit error. Paired differences and every layer are in results/tables/. Runtime: about 9.4 s per window for Jacobians on one GPU; once those are cached, fitting 53 lenses at 14 layers took 52 s.</p>
 </main>"""
 Path(sys.argv[1]).write_text(page)
-md = "# Preliminary results (test, 2026-11-02)\n\nPrompts are unreviewed. Figures are in `figures/`; paired differences and per-layer numbers are in `tables/`.\n\n## Main findings\n\n" + "\n".join(f"{i+1}. **{a}** {b}" for i, (a, b) in enumerate(FIND)) + "\n\n## Before relying on this\n\n" + "\n".join("- " + c.replace("<b>", "**").replace("</b>", "**") for c in CAVEATS) + "\n" + "".join(md_tables)
+md = "# Preliminary results (test, 2026-11-02)\n\nPrompts were reviewed by the user on 2026-11-15 and accepted unchanged. Figures are in `figures/`; paired differences and per-layer numbers are in `tables/`.\n\n## Main findings\n\n" + "\n".join(f"{i+1}. **{a}** {b}" for i, (a, b) in enumerate(FIND)) + "\n\n## Before relying on this\n\n" + "\n".join("- " + c.replace("<b>", "**").replace("</b>", "**") for c in CAVEATS) + "\n" + "".join(md_tables)
 (R / "REPORT.md").write_text(md)
