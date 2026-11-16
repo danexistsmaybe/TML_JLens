@@ -50,6 +50,18 @@ add("Experiment 2: new domain", "The same pool, deployed on python, which it doe
     t2, ["python"], L2, fig("exp2_lenses.png", "Experiment 2 lenses across six metrics"))
 add("Experiment 3: within a domain", "No domain shift. Windows close to the domain's centroid against random windows from the same domain, at fixed budgets. Wider selection takes the top 1000 of a much larger candidate set. Readout agreement doesn't apply here, because the uniform fit is itself the reference.",
     t3, ["wiki", "stories", "python"], L3, fig("exp3_lenses.png", "Experiment 3 lenses across five metrics"))
+DEPTH_FIND = [
+ ("Fit and readouts: the corpus matters less, in absolute terms, deeper in the band.", "The uniform pool's Jacobian error minus the domain oracle's falls from 0.13 at layer 9 to 0.02 at layer 22 on wiki, from 0.07 to 0.02 on stories, and from 0.36 to 0.11 on python. Its top-10 overlap with a disjoint oracle rises from about 0.53 to 0.91 on wiki and stories, and from 0.19 to 0.77 on python. In relative terms the picture is mixed: the pool's excess error shrinks on wiki (20% at layer 9, 12% at 22) but grows on stories (13% to 32%) and python (57% to 97%), because all errors fall with depth."),
+ ("The methods track the oracle at every layer on known domains, and stay far from it on python at every layer.", "Similarity and top-n are within 0.003 of the oracle's Jacobian error at all 14 layers on wiki and stories. On python they close about a third of the pool-to-oracle gap at layers 9–11 and about a tenth at 21–22, and their overlap gain is small everywhere (+0.04 to +0.13)."),
+ ("Swaps: with a domain-matched lens, the causal directions sit in the early and middle layers.", "On wiki, editing only 9–12 or only 13–16 swaps about as often as editing the whole band at α = 1 (0.63–0.69 against 0.67–0.71), and 17–22 alone about two thirds as often (0.41–0.46). Stories is similar (9–12: 0.55–0.58, 17–22: 0.24–0.27). On python, only the python oracle works early (0.34 in 9–12); the pool and our methods barely swap there (0.01–0.09) and do better in 17–22 (0.20–0.24), like the logit lens, which swaps almost never in 9–16 and a little in 17–22."),
+ ("Swaps at α = 2: a narrower band beats the whole band for domain-matched lenses.", "We expected fewer edited layers to swap less, and at α = 1 that mostly holds. At α = 2, though, 9–12 and 13–16 beat the whole band for every lens on wiki (0.62–0.68 against 0.40–0.43) and stories (0.71–0.79 against 0.56), and for the python oracle (0.51 against 0.32). Doubling the swap at all 14 layers seems to overshoot. Python's mismatched lenses don't show this: their early bands stay at or below the whole band."),
+ ("Python: the corpus effect on swaps sits in the early layers.", "The python oracle beats the uniform pool by 0.33 (9–12) and 0.28 (13–16) at α = 1, but only 0.05 at 17–22, an interval that includes zero. Our methods recover a small part of that: +0.07 in 9–12."),
+ ("Stories: the swap loss under matched lenses mostly needs the whole band.", "On the whole band at α = 1, similarity trails the uniform pool by 0.15. Within single bands the gap is −0.03, −0.07 and −0.03, with intervals that include zero."),
+ ("Pass@k at a single layer does respond to the corpus, mostly in layers 10–14.", "The best-layer headline hides this, because the late layers, where lenses agree, set the best rank. Layer by layer, each known domain's own oracle beats the other domain's oracle at layers 10–14 (by 0.04–0.08 in AUC gap; wiki 10–13, stories 12–14), and the python oracle beats the pool at 7 of the 14 layers (by 0.05–0.10). The stories oracle trails the wiki oracle at 18–22 (−0.02 to −0.04). Our methods' per-layer effects are small and mixed in sign (−0.03 to +0.06). These are many uncorrected comparisons, so single layers shouldn't be read alone."),
+ ("Within a domain, selection still doesn't help at any layer.", "Selected windows (n = 100) have higher Jacobian error than random ones at every layer in all three domains, by 0.003 to 0.031, with the gap shrinking toward layer 22. Band swaps show a few significant differences on stories in 9–16, in both directions (−0.09 to +0.06), and one small python gain (+0.04 for top-n 500 in 9–12, α = 1)."),
+]
+EDIT_DEPTH = None  # filled once edit error exists at every layer
+
 FIND = [
  ("Known domains: the methods recover the domain's lens.", "Jacobian error reaches the oracle (wiki 0.499 vs 0.498, stories 0.349 vs 0.347, from 0.560 and 0.420 for the uniform pool). Top-10 overlap rises from about 0.65 to about 0.94, near the 0.95–0.97 that a separate 500-window oracle reaches."),
  ("Pass@k doesn't respond to the corpus.", "The methods leave the AUC gap unchanged in every domain. Even the two oracles mostly can't be told apart, except stories at pass@50. So this metric can't detect a gain here, and we should report it as uninformative about corpus choice."),
@@ -67,6 +79,10 @@ CAVEATS = [
  "<b>Intervals.</b> Paired differences aren't corrected for multiple comparisons. The three seeds' pools overlap, so seed spread understates true variability. Swap intervals rest on 9 templates and are wide, especially on wiki, where templates mostly score all or nothing.",
  "<b>Wider selection is topical.</b> Wiki picks favor road and river articles, and 420 of 1000 sit next to another pick in the source. That may be why it does poorly.",
  "<b>Scope.</b> One small model, Qwen2.5-0.5B. Jacobians were computed under NVIDIA driver 595, and scoring ran under 580. Correctness checks passed, and a cached Jacobian matched a fresh one to within 2e-4.",
+]
+CAVEATS += [
+ "<b>Depth analysis (2026-11-15).</b> Weighting settings (ESS and n) were chosen on validation at layers 12 and 18 and reused at every layer; weights are still computed per layer from that layer's features. The three swap bands (9–12, 13–16, 17–22) were set by the user before scoring, not chosen from results. Recomputing saved values at 12 and 18 reproduced them exactly.",
+ "<b>Antisymmetric edit error now divides by the actual change.</b> Changed 2026-11-15, after test, as a definition change only (no rerun): it used to divide by the prediction. Numbers in the tables' ± part column changed; the main edit error didn't.",
 ]
 find_html = "".join(f"<li><b>{a}</b> {b}</li>" for a, b in FIND)
 cav_html = "".join(f"<li>{c}</li>" for c in CAVEATS)
@@ -96,23 +112,52 @@ tr.ours th,tr.ours td{background:var(--ours)}tr.ours th{font-weight:700}
 tr.ctrl th,tr.ctrl td{color:var(--muted)}td.na{color:var(--muted)}
 .note{color:var(--muted);font-size:.9rem}
 """
+depth_items = DEPTH_FIND + ([EDIT_DEPTH] if EDIT_DEPTH else [])
+depth_html = "".join(f"<li><b>{a}</b> {b}</li>" for a, b in depth_items)
+BAND_COLS = [("swap_1_b9-12", "α=1, 9–12"), ("swap_1_b13-16", "13–16"), ("swap_1_b17-22", "17–22"), ("swap_1", "9–22"),
+             ("swap_2_b9-12", "α=2, 9–12"), ("swap_2_b13-16", "13–16"), ("swap_2_b17-22", "17–22"), ("swap_2", "9–22")]
+def band_table(t, domain, rows):
+    head = "".join(f"<th>{c[1]}</th>" for c in BAND_COLS)
+    body, md = "", "| Lens | " + " | ".join(c[1] for c in BAND_COLS) + " |\n|---|" + "---|" * len(BAND_COLS) + "\n"
+    for k, name, role in rows:
+        vals = [t.get((domain, k, m)) for m, _ in BAND_COLS]
+        if not any(vals):
+            continue
+        body += f"<tr class={role}><th scope=row>{name}</th>" + "".join(f"<td>{v[0]:.2f}<small>± {(v[2]-v[1])/2:.2f}</small></td>" if v else "<td class=na>–</td>" for v in vals) + "</tr>"
+        md += f"| {name} | " + " | ".join(f"{v[0]:.2f} ± {(v[2]-v[1])/2:.2f}" if v else "–" for v in vals) + " |\n"
+    return f'<div class=tw><table><thead><tr><th>Lens</th>{head}</tr></thead><tbody>{body}</tbody></table></div>', md
+depth_tables_html, depth_md = "", ""
+for t, d, rows in ((t1, "wiki", L12), (t1, "stories", L12), (t2, "python", L2)):
+    h, m = band_table(t, d, rows)
+    depth_tables_html += f"<h3>Swap success by band, deployed on {d}</h3>{h}"; depth_md += f"\n### Swap success by band, deployed on {d}\n\n{m}"
+depth_section = f"""<section><h2>Depth: layers 9–22 and swaps within bands</h2>
+<p>Every metric at each of the 14 band layers, for all 142 lens runs, plus swaps that edit only 9–12, 13–16 or 17–22. The headline tables above still average layers 12 and 18. Per-layer numbers with intervals and paired differences are in results/tables/ (rows ending in _L9 … _L22 and _b9-12 …).</p>
+<ol>{depth_html}</ol>
+{fig("depth_exp1.png", "Experiment 1 metrics against layer")}
+{fig("depth_exp2.png", "Experiment 2 metrics against layer")}
+{fig("depth_exp3.png", "Experiment 3 metrics against layer")}
+{fig("swap_bands.png", "Swap success by band of edited layers, experiments 1 and 2")}
+{depth_tables_html}
+{fig("swap_bands_exp3.png", "Swap success by band of edited layers, experiment 3")}</section>"""
+
 page = f"""<title>J-lens Corpus Results</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap">
 <style>{css}</style>
 <main>
 <header><h1>Does the J-lens fitting corpus change the interpretation?</h1>
-<p>CS 6501 P10. Preliminary test results for Qwen2.5-0.5B, with prompts reviewed by the user (2026-11-15). Run 2026-11-02.</p></header>
+<p>CS 6501 P10. Preliminary test results for Qwen2.5-0.5B, with prompts reviewed by the user (2026-11-15). Run 2026-11-02; depth analysis added 2026-11-15.</p></header>
 <section><p class=lede>Weighting or selecting windows by similarity changes the lens and its readouts a lot, but changes little of what the lens retrieves. It recovers a known domain's lens from an unlabeled sample, helps somewhat on a new domain, and does nothing useful within a domain.</p>
 {fig("methods_vs_uniform.png", "Similarity and top-n minus the uniform pool, by domain and metric")}
 <h3>Main findings</h3><ol>{find_html}</ol>
 <h3>Before relying on this</h3><ul>{cav_html}</ul></section>
 {''.join(sections)}
+{depth_section}
 <section><h2>Choosing settings and window count</h2><p>Settings came from validation Jacobian error. The large circles mark what test used. On wiki and stories, error climbs at 750 windows, once the other domain's windows enter.</p>
 {fig("settings_choice.png", "Validation Jacobian error across ESS and n")}
 <p>Own-domain lens fit on fewer windows, on test.</p>{fig("sample_count.png", "Jacobian error against number of windows")}</section>
 <p class=note>Cells show the mean ± half the 95% bootstrap interval, resampling windows, prompts or templates. Seeded lenses are averaged over 3 seeds. Jacobian error, overlap, KL and edit error average layers 12 and 18. Pass@k takes the best layer in 9–22; gaps are target minus control. Edit error is the median relative error at 5% of activation norm. Lower is better for Jacobian error, control, KL and edit error. Paired differences and every layer are in results/tables/. Runtime: about 9.4 s per window for Jacobians on one GPU; once those are cached, fitting 53 lenses at 14 layers took 52 s.</p>
 </main>"""
 Path(sys.argv[1]).write_text(page)
-md = "# Preliminary results (test, 2026-11-02)\n\nPrompts were reviewed by the user on 2026-11-15 and accepted unchanged. Figures are in `figures/`; paired differences and per-layer numbers are in `tables/`.\n\n## Main findings\n\n" + "\n".join(f"{i+1}. **{a}** {b}" for i, (a, b) in enumerate(FIND)) + "\n\n## Before relying on this\n\n" + "\n".join("- " + c.replace("<b>", "**").replace("</b>", "**") for c in CAVEATS) + "\n" + "".join(md_tables)
+md = "# Preliminary results (test, 2026-11-02)\n\nPrompts were reviewed by the user on 2026-11-15 and accepted unchanged. Figures are in `figures/`; paired differences and per-layer numbers are in `tables/`.\n\n## Main findings\n\n" + "\n".join(f"{i+1}. **{a}** {b}" for i, (a, b) in enumerate(FIND)) + "\n\n## Depth: layers 9–22 and swaps within bands\n\nEvery metric at each band layer for all 142 lens runs, plus swaps editing only 9–12, 13–16 or 17–22 (added 2026-11-15). Figures: `figures/depth_exp{1,2,3}.png`, `figures/swap_bands.png`, `figures/swap_bands_exp3.png`.\n\n" + "\n".join(f"{i+1}. **{a}** {b}" for i, (a, b) in enumerate(depth_items)) + "\n" + depth_md + "\n\n## Before relying on this\n\n" + "\n".join("- " + c.replace("<b>", "**").replace("</b>", "**") for c in CAVEATS) + "\n" + "".join(md_tables)
 (R / "REPORT.md").write_text(md)
