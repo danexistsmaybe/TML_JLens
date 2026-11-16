@@ -2,7 +2,9 @@
 
     .venv/bin/python -m analysis.plots
 
-Experiment figures show each lens with its 95% interval. A lens's color gives its role: gray for
+Experiment figures show each lens with its 95% interval. Depth figures (depth_exp<N>.png) show
+each metric at every layer of the band 9-22, with shaded 95% intervals; swap_bands*.png show swap
+success when only one band of layers is edited. A lens's color gives its role: gray for
 baselines, light gray for random controls, blue and orange for our two methods, aqua for the oracle.
 """
 from __future__ import annotations
@@ -197,6 +199,119 @@ def sensitivity_outputs(path: Path):
     (TABLES / "sensitivity.md").write_text("\n".join(lines) + "\n")
 
 
+LAYERS = list(range(9, 23))
+BANDS = [("b9-12", "9–12"), ("b13-16", "13–16"), ("b17-22", "17–22"), ("", "9–22\n(all)")]
+DEPTH_METRICS = [("jacobian_error", "Jacobian error\n(lower is better)"), ("overlap", "Top-10 overlap with\ndisjoint oracle"),
+                 ("sym_kl", "Symmetric KL to disjoint\noracle, log scale (lower is better)"), ("edit_error", "± edit error, 5%\n(lower is better)"),
+                 ("auc_gap", "Pass@k AUC gap\nat that layer alone")]
+DEPTH_ROWS_3 = [("logit", "Logit lens", BASELINE, "-"), ("oracle", "Uniform fit (1000)", ORACLE, "-"),
+                ("random_n_100", "Random n = 100", CONTROL, "-"), ("random_weights_100", "Random weights, ESS 100", CONTROL, "--"),
+                ("top_n_100", "Top-n, n = 100", TOP_N, "-"), ("similarity_100", "Similarity, ESS 100", SIMILARITY, "-"),
+                ("wider_selection", "Wider selection", "#6250d6", "-")]
+DEPTH_ROWS_12 = [("logit", "Logit lens", BASELINE, ":"), ("uniform_pool", "Uniform pool", BASELINE, "-"),
+                 ("random_n", "Random n", CONTROL, "-"), ("random_weights", "Random weights", CONTROL, "--"),
+                 ("top_n", "Top-n selection", TOP_N, "-"), ("similarity", "Similarity weighting", SIMILARITY, "-"),
+                 ("OWN", "Domain oracle", ORACLE, "-")]
+
+
+def depth_figure(tables: list[tuple[dict, str]], rows, metrics, path: Path, title: str):
+    """Metric against layer, one panel per metric and domain, with shaded 95% intervals."""
+    fig, axes = plt.subplots(len(tables), len(metrics), figsize=(2.55 * len(metrics) + 0.6, 2.35 * len(tables) + 1.0), squeeze=False)
+    for i, (table, domain) in enumerate(tables):
+        for j, (metric, label) in enumerate(metrics):
+            ax = axes[i][j]
+            for key, name, color, style in rows:
+                key = f"oracle:{domain}" if key == "OWN" else key
+                points = [(l, table[domain, key, f"{metric}_L{l}"]) for l in LAYERS if (domain, key, f"{metric}_L{l}") in table]
+                if len(points) < 2:
+                    continue
+                x = [p[0] for p in points]
+                value, low, high = (np.array([p[1][k] for p in points]) for k in range(3))
+                ax.fill_between(x, low, high, color=color, alpha=0.15, linewidth=0)
+                ax.plot(x, value, color=color, linestyle=style, linewidth=1.6, label=name if i == 0 and j == 0 else None)
+            for main in (12, 18):
+                ax.axvline(main, color=GRID, linewidth=1, zorder=0)
+            if metric == "sym_kl":
+                ax.set_yscale("log")  # the logit lens is two orders of magnitude above the rest
+            ax.set_xticks([9, 12, 15, 18, 22])
+            ax.grid(axis="y", color=GRID, linewidth=0.8)
+            ax.set_axisbelow(True)
+            ax.tick_params(axis="y", colors=MUTED, length=0)
+            if i == 0:
+                ax.set_title(label, fontsize=9, fontweight="normal", color=MUTED)
+            if i == len(tables) - 1:
+                ax.set_xlabel("Layer")
+        axes[i][0].set_ylabel(domain.capitalize(), fontsize=10, fontweight="bold", color=INK)
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, fontsize=8, loc="lower center", ncol=len(labels), bbox_to_anchor=(0.5, 0.0))
+    fig.suptitle(title, x=0.01, ha="left", fontsize=11, fontweight="bold", color=INK)
+    fig.tight_layout(rect=(0, 0.05, 1, 0.96))
+    fig.savefig(path, dpi=180)
+    plt.close(fig)
+
+
+def swap_band_figure(tables: list[tuple[dict, str]], rows, path: Path, title: str):
+    """Swap success when only one band of layers is edited, at both edit strengths."""
+    fig, axes = plt.subplots(2, len(tables), figsize=(3.4 * len(tables) + 0.8, 5.4), squeeze=False, sharey=True)
+    labeled = set()
+    for j, (table, domain) in enumerate(tables):
+        for i, alpha in enumerate((1, 2)):
+            ax = axes[i][j]
+            for r, (key, name, color, _) in enumerate(rows):
+                key = f"oracle:{domain}" if key == "OWN" else key
+                for b, (band, _) in enumerate(BANDS):
+                    metric = f"swap_{alpha}_{band}" if band else f"swap_{alpha}"
+                    if (domain, key, metric) not in table:
+                        continue
+                    value, low, high = table[domain, key, metric]
+                    x = b + (r - (len(rows) - 1) / 2) * 0.1
+                    ax.plot([x, x], [low, high], color=color, linewidth=1.6, solid_capstyle="round", zorder=2)
+                    ax.plot(x, value, "o", markersize=5, color=color, markeredgecolor="white", markeredgewidth=0.8, zorder=3,
+                            label=None if name in labeled else name)
+                    labeled.add(name)
+            ax.axvline(2.5, color=GRID, linewidth=1)
+            ax.set_xticks(range(len(BANDS)), [b[1] for b in BANDS])
+            ax.set_ylim(-0.03, 1.03)
+            ax.grid(axis="y", color=GRID, linewidth=0.8)
+            ax.set_axisbelow(True)
+            ax.tick_params(axis="y", colors=MUTED, length=0)
+            if i == 0:
+                ax.set_title(domain.capitalize(), loc="left")
+            if j == 0:
+                ax.set_ylabel(f"Swap success, α = {alpha}")
+        axes[1][j].set_xlabel("Layers edited")
+    pairs = [hl for ax in axes.flat for hl in zip(*ax.get_legend_handles_labels())]
+    order = {name: k for k, (_, name, _, _) in enumerate(rows)}
+    pairs.sort(key=lambda hl: order[hl[1]])
+    fig.legend([h for h, _ in pairs], [l for _, l in pairs], frameon=False, fontsize=8, loc="lower center",
+               ncol=min(len(pairs), 7), bbox_to_anchor=(0.5, 0.0))
+    fig.suptitle(title, x=0.01, ha="left", fontsize=11, fontweight="bold", color=INK)
+    fig.tight_layout(rect=(0, 0.06, 1, 0.95))
+    fig.savefig(path, dpi=180)
+    plt.close(fig)
+
+
+def depth_outputs(table1: dict, table2: dict, table3: dict):
+    has_depth = lambda t: any(m.endswith("_L9") for (_, _, m) in t)
+    if table1 and table2 and has_depth(table1):
+        depth_figure([(table1, "wiki"), (table1, "stories")], DEPTH_ROWS_12, DEPTH_METRICS, FIGURES / "depth_exp1.png",
+                     "Experiment 1 by layer: known domains (test, 95% intervals)")
+        depth_figure([(table2, "python")], DEPTH_ROWS_12, DEPTH_METRICS, FIGURES / "depth_exp2.png",
+                     "Experiment 2 by layer: new domain (test, 95% intervals)")
+    if table3 and has_depth(table3):
+        depth_figure([(table3, d) for d in ("wiki", "stories", "python")], DEPTH_ROWS_3,
+                     [m for m in DEPTH_METRICS if m[0] not in ("overlap", "sym_kl")], FIGURES / "depth_exp3.png",
+                     "Experiment 3 by layer: within a domain (test, 95% intervals)")
+    has_bands = lambda t: any("_b9-12" in m for (_, _, m) in t)
+    if table1 and table2 and has_bands(table1):
+        merged = {**table1, **table2}
+        swap_band_figure([(merged, d) for d in ("wiki", "stories", "python")], DEPTH_ROWS_12, FIGURES / "swap_bands.png",
+                         "Swap success by band of edited layers, experiments 1 and 2 (test, 95% intervals)")
+    if table3 and has_bands(table3):
+        swap_band_figure([(table3, d) for d in ("wiki", "stories", "python")], DEPTH_ROWS_3, FIGURES / "swap_bands_exp3.png",
+                         "Swap success by band of edited layers, experiment 3 (test, 95% intervals)")
+
+
 def main():
     FIGURES.mkdir(parents=True, exist_ok=True)
     table1, table2, table3 = read_table(1), read_table(2), read_table(3)
@@ -212,6 +327,7 @@ def main():
         metrics3 = [m for m in METRICS if m[0] != "overlap"]
         lens_figure([(table3, d) for d in ("wiki", "stories", "python")], ROWS_3, metrics3, FIGURES / "exp3_lenses.png",
                     "Experiment 3: within a domain. Selecting by similarity doesn't beat random windows (test, 95% intervals)")
+    depth_outputs(table1, table2, table3)
 
 
 if __name__ == "__main__":
