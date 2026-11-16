@@ -16,3 +16,7 @@ analysis/out/
 results/raw/
 logs/
 results/dry_run/
+
+# HPC run: local settings and run log
+hpc/env.sh
+hpc/RUNLOG.md

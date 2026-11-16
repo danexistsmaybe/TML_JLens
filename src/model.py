@@ -23,12 +23,16 @@ os.environ.setdefault("HF_HOME", str(DATA / "hf_cache"))  # model + dataset down
 MODEL_ID = "Qwen/Qwen2.5-0.5B"
 
 
-def load_model(dtype=torch.float32, device="cuda"):
-    """Load the frozen base model and its tokenizer."""
+def load_model(dtype=torch.float32, device="cuda", model_id: str = MODEL_ID):
+    """Load the frozen base model and its tokenizer.
+
+    model_id: only src/big_model.py passes another model (Qwen2.5-7B on the HPC cluster).
+    Everything else uses the project's 0.5B model, whose Jacobian cache is keyed by window only.
+    """
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(MODEL_ID)
-    model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=dtype).to(device).eval()
+    tok = AutoTokenizer.from_pretrained(model_id)
+    model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype, device_map=device).eval()
     for p in model.parameters():
         p.requires_grad_(False)
     return model, tok
