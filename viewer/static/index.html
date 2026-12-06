@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J-lens Readout Viewer</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>J-lens readout viewer</h1>
+    <div class="seg" id="models"></div>
+    <span class="ctl">Panels <button class="small" id="fewer">−</button><b id="npanels">3</b><button class="small" id="more">+</button></span>
+    <label class="ctl"><input type="checkbox" id="rank"> Concept rank</label>
+    <button class="btn" id="figbtn" title="Hide everything but the figure (F)">Figure mode</button>
+    <span class="grow"></span>
+    <span class="ctl" title="Keys: ↑/↓ prompt, ←/→ position, F figure mode">↑↓ prompt · ←→ token · F figure</span>
+    <a href="live.html">Free text →</a>
+  </header>
+  <aside>
+    <input type="search" id="search" placeholder="Filter prompts…">
+    <div id="list"></div>
+  </aside>
+  <main><div id="view" class="empty">Loading…</div></main>
+</div>
+<button class="btn exitfig" id="exitfig">Exit figure mode (F)</button>
+<script src="viewer.js"></script>
+<script>
+"use strict";
+const { renderFigure, defaultPanels, el } = window.Viewer;
+const state = { model: "7b", id: null, pos: null, panels: null, n: 3, rank: false, fig: false };
+let index = null, order = [];
+const cache = {};
+
+// ---- URL hash keeps the view, so a figure can be reproduced from its link ----
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("m")) state.model = h.get("m");
+  if (h.get("p")) state.id = h.get("p");
+  if (h.get("pos")) state.pos = +h.get("pos");
+  if (h.get("l")) { state.panels = h.get("l").split(","); state.n = state.panels.length; }
+  state.rank = h.get("rank") === "1";
+  state.fig = h.get("fig") === "1";
+}
+function writeHash() {
+  const h = new URLSearchParams({ m: state.model, p: state.id, pos: state.pos, l: state.panels.join(","),
+    rank: state.rank ? 1 : 0, fig: state.fig ? 1 : 0 });
+  history.replaceState(null, "", "#" + h.toString());
+}
+
+async function load(model, id) {
+  const key = model + "/" + id;
+  if (!cache[key]) {
+    const r = await fetch(`data/${model}/${encodeURIComponent(id)}.json`);
+    if (!r.ok) throw new Error(`no data for ${key} (run python -m viewer.build data --model ${model})`);
+    cache[key] = await r.json();
+  }
+  return cache[key];
+}
+
+// ---- sidebar ----
+function buildList() {
+  const list = document.getElementById("list");
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  list.innerHTML = "";
+  order = [];
+  const match = (id) => !q || (index.prompts[id].prompt + " " + index.prompts[id].concept).toLowerCase().includes(q);
+  const item = (id, why) => {
+    const p = index.prompts[id];
+    const b = el("button", "item" + (id === state.id ? " on" : ""));
+    b.dataset.id = id;
+    b.appendChild(el("span", "lab", p.label));
+    if (why) b.appendChild(el("span", "why", why));
+    b.appendChild(el("span", "snip", p.prompt.replace(/\n/g, " ↵ ")));
+    b.addEventListener("click", () => select(id));
+    order.push(id);
+    return b;
+  };
+  const featured = index.featured.filter(match);
+  if (featured.length) {
+    list.appendChild(el("h2", "", "Featured"));
+    featured.forEach((id) => list.appendChild(item(id)));
+  }
+  for (const d of ["wiki", "stories", "python"]) {
+    const picks = (index.picks[d] || []).filter((p) => match(p.id));
+    const pickIds = new Set(picks.map((p) => p.id));
+    const rest = Object.keys(index.prompts).filter((id) => index.prompts[id].domain === d &&
+      index.prompts[id].split !== "extra" && !pickIds.has(id) && !index.featured.includes(id) && match(id));
+    if (!picks.length && !rest.length) continue;
+    list.appendChild(el("h2", "", d));
+    picks.forEach((p) => list.appendChild(item(p.id, p.why)));
+    const det = el("details");
+    if (q) det.open = true;
+    det.appendChild(el("summary", "", `All ${d} prompts (${rest.length})`));
+    rest.forEach((id) => det.appendChild(item(id)));
+    list.appendChild(det);
+  }
+}
+
+function markList() {
+  document.querySelectorAll(".item").forEach((b) => b.classList.toggle("on", b.dataset.id === state.id));
+  const on = document.querySelector(".item.on");
+  if (on) {
+    const det = on.closest("details");
+    if (det) det.open = true;
+    on.scrollIntoView({ block: "nearest" });
+  }
+}
+
+// ---- view ----
+async function draw() {
+  const view = document.getElementById("view");
+  let data;
+  try { data = await load(state.model, state.id); }
+  catch (e) { view.className = "empty"; view.textContent = e.message; return; }
+  view.className = "";
+  if (state.pos === null || state.pos >= data.tokens.length) state.pos = data.tokens.length - 1;
+  if (!state.panels) state.panels = defaultPanels(data.domain, state.n);
+  document.getElementById("npanels").textContent = state.panels.length;
+  document.getElementById("rank").checked = state.rank;
+  document.body.classList.toggle("fig", state.fig);
+  document.querySelectorAll("#models button").forEach((b) => b.classList.toggle("on", b.dataset.m === state.model));
+  renderFigure(view, {
+    data, pos: state.pos, panels: state.panels, lensMeta: index.lenses, showRank: state.rank,
+    modelLabel: index.models[state.model].label,
+    onPos: (i) => { state.pos = i; draw(); },
+    onLens: (k, id) => { state.panels[k] = id; draw(); },
+  });
+  writeHash();
+}
+
+function select(id) {
+  state.id = id;
+  state.pos = null;
+  state.panels = defaultPanels(index.prompts[id].domain, state.n);
+  markList();
+  draw();
+}
+
+function step(delta) {
+  const visible = order.filter((id) => { const b = document.querySelector(`.item[data-id="${CSS.escape(id)}"]`);
+    return b && b.offsetParent !== null; });
+  const ids = visible.length ? visible : order;
+  const i = ids.indexOf(state.id);
+  select(ids[Math.max(0, Math.min(ids.length - 1, i + delta))]);
+}
+
+function setPanels(n) {
+  n = Math.max(2, Math.min(4, n));
+  const dom = index.prompts[state.id].domain;
+  const cur = state.panels.slice(0, n);
+  for (const x of defaultPanels(dom, 4)) if (cur.length < n && !cur.includes(x)) cur.push(x);
+  state.n = n;
+  state.panels = cur;
+  draw();
+}
+
+async function init() {
+  index = await (await fetch("data/index.json")).json();
+  readHash();
+  const seg = document.getElementById("models");
+  for (const [k, m] of Object.entries(index.models)) {
+    const b = el("button", "", m.label.replace("Qwen2.5-", ""));
+    b.dataset.m = k;
+    b.title = m.label;
+    b.addEventListener("click", () => { state.model = k; draw(); });
+    seg.appendChild(b);
+  }
+  document.getElementById("fewer").onclick = () => setPanels(state.panels.length - 1);
+  document.getElementById("more").onclick = () => setPanels(state.panels.length + 1);
+  document.getElementById("rank").onchange = (e) => { state.rank = e.target.checked; draw(); };
+  const toggleFig = () => { state.fig = !state.fig; draw(); };
+  document.getElementById("figbtn").onclick = toggleFig;
+  document.getElementById("exitfig").onclick = toggleFig;
+  document.getElementById("search").oninput = () => { buildList(); markList(); };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.matches("input, select, textarea")) return;
+    if (e.key === "f" || e.key === "F") toggleFig();
+    else if (e.key === "Escape" && state.fig) toggleFig();
+    else if (e.key === "ArrowDown") { e.preventDefault(); step(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); step(-1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); state.pos = Math.max(0, state.pos - 1); draw(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); state.pos += 1; draw(); }
+  });
+  if (!state.id || !index.prompts[state.id]) state.id = index.featured[0];
+  buildList();
+  markList();
+  draw();
+}
+init();
+</script>
+</body>
+</html>

@@ -59,18 +59,29 @@ def clean(ax):
     ax.tick_params(axis="y", length=0)
 
 
-def lens_figure(tables: list[tuple[dict, str]], rows, metrics, path: Path, title: str):
-    """Rows of lenses, one panel per metric and domain. tables: [(table, domain)]."""
+def lens_figure(tables: list[tuple[dict, str]], rows, metrics, path: Path, title: str | None, bars: bool = False):
+    """Rows of lenses, one panel per metric and domain. tables: [(table, domain)]. title=None: no title.
+    bars=True: thin horizontal bars without intervals, instead of dots with intervals (see bar_axes)."""
     fig, axes = plt.subplots(len(tables), len(metrics), figsize=(2.0 * len(metrics) + 1.6, 0.27 * len(rows) * len(tables) + 1.3),
                              sharey=True, squeeze=False)
+    entries = {}
+    for i, (table, domain) in enumerate(tables):
+        for j, (metric, _) in enumerate(metrics):
+            entries[i, j] = []
+            for y, (key, _, color) in enumerate(rows):
+                key = f"oracle:{domain}" if key == "OWN" else key
+                if (domain, key, metric) in table:
+                    entries[i, j].append((y, color, *table[domain, key, metric], rows[y][0] == "logit"))
+    limits = bar_axes(entries, len(tables), len(metrics)) if bars else {}
     for i, (table, domain) in enumerate(tables):
         for j, (metric, label) in enumerate(metrics):
             ax = axes[i][j]
-            for y, (key, _, color) in enumerate(rows):
-                key = f"oracle:{domain}" if key == "OWN" else key
-                if (domain, key, metric) not in table:
-                    continue
-                value, low, high = table[domain, key, metric]
+            if bars and entries[i, j]:
+                left, right = limits[i, j]
+                for y, color, value, _, _, _ in entries[i, j]:
+                    ax.barh(y, value - left, left=left, height=0.5, color=color, zorder=2)
+                ax.set_xlim(left, right)
+            for y, color, value, low, high, _ in ([] if bars else entries[i, j]):
                 ax.plot([low, high], [y, y], color=color, linewidth=2, solid_capstyle="round", zorder=2)
                 ax.plot(value, y, "o", markersize=6, color=color, markeredgecolor="white", markeredgewidth=1, zorder=3)
             ax.set_yticks(range(len(rows)), [r[1] for r in rows])
@@ -79,10 +90,32 @@ def lens_figure(tables: list[tuple[dict, str]], rows, metrics, path: Path, title
                 ax.set_title(label, fontsize=9, fontweight="normal", color=MUTED)
         axes[i][0].set_ylabel(domain.capitalize(), fontsize=10, fontweight="bold", color=INK)
         axes[i][0].set_ylim(len(rows) - 0.5, -0.5)  # the first lens on top; shared across the row
-    fig.suptitle(title, x=0.01, ha="left", fontsize=11, fontweight="bold", color=INK)
-    fig.tight_layout(rect=(0, 0, 1, 0.97))
+    if title:
+        fig.suptitle(title, x=0.01, ha="left", fontsize=11, fontweight="bold", color=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.97 if title else 1))
     fig.savefig(path, dpi=180)
     plt.close(fig)
+
+
+def bar_axes(entries: dict, n_rows: int, n_cols: int) -> dict:
+    """x-limits for bar panels. Every panel in a column spans the same width S, so a bar's length means the
+    same thing in every domain; each panel is only shifted to where its values sit.
+    S = max(1.5 x the largest spread between J-lenses in the column, 30% of the column's largest J-lens value),
+    so real gaps are clearly visible while gaps that are small next to the values themselves stay small.
+    The logit lens is left out: when it is far off it runs off the right edge (full width) or doesn't show."""
+    limits = {}
+    for j in range(n_cols):
+        lens = {i: [e[2] for e in entries[i, j] if not e[5]] for i in range(n_rows) if entries[i, j]}
+        if not lens:
+            continue
+        spread = max(max(v) - min(v) for v in lens.values())
+        size = max(abs(x) for v in lens.values() for x in v)
+        S = max(1.5 * spread, 0.3 * size, 1e-9)
+        for i, v in lens.items():
+            left = min(v) - 0.3 * S
+            left = min(left, max(v) - 0.92 * S)  # keep the longest J-lens bar inside the panel
+            limits[i, j] = (left, left + S)
+    return limits
 
 
 def difference_figure(table1: dict, table2: dict, path: Path):
@@ -190,7 +223,7 @@ def sensitivity_outputs(path: Path):
     ax.grid(axis="y", color=GRID, linewidth=0.8)
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", colors=MUTED, length=0)
-    ax.set_title("Jacobian error levels off by about 50 windows", loc="left")
+    ax.set_title("Additional windows don't add a lot", loc="left")
     fig.tight_layout()
     fig.savefig(path, dpi=180)
     plt.close(fig)
@@ -205,6 +238,11 @@ def main():
                     "Experiment 1: known domains. Methods reach the oracle on fit and readouts, but not pass@k or swaps (test, 95% intervals)")
         lens_figure([(table2, "python")], ROWS_12, METRICS, FIGURES / "exp2_lenses.png",
                     "Experiment 2: new domain. Methods help, but stay far from the python oracle (test, 95% intervals)")
+        compact = [m for m in METRICS if m[0] in ("jacobian_error", "swap_1", "swap_2", "auc_gap")]
+        lens_figure([(table1, "wiki"), (table1, "stories")], ROWS_12, compact, FIGURES / "exp1_lenses_compact.png", None)
+        by_key = dict(METRICS)
+        compact_edit = [(k, by_key[k]) for k in ("jacobian_error", "swap_1", "swap_2", "auc_gap", "edit_error")]
+        lens_figure([(table2, "python")], ROWS_12, compact_edit, FIGURES / "exp2_lenses_compact.png", None, bars=True)
         difference_figure(table1, table2, FIGURES / "methods_vs_uniform.png")
     settings_figure(FIGURES / "settings_choice.png")
     sensitivity_outputs(FIGURES / "sample_count.png")
@@ -212,6 +250,11 @@ def main():
         metrics3 = [m for m in METRICS if m[0] != "overlap"]
         lens_figure([(table3, d) for d in ("wiki", "stories", "python")], ROWS_3, metrics3, FIGURES / "exp3_lenses.png",
                     "Experiment 3: within a domain. Selecting by similarity doesn't beat random windows (test, 95% intervals)")
+        by_key = dict(METRICS)
+        compact3 = [(k, by_key[k]) for k in ("jacobian_error", "swap_1", "swap_2", "auc_gap", "edit_error")]
+        rows3 = [r for r in ROWS_3 if r[0] in ("logit", "oracle", "similarity_500", "top_n_500", "wider_selection")]
+        lens_figure([(table3, d) for d in ("wiki", "stories", "python")], rows3, compact3,
+                    FIGURES / "exp3_lenses_compact.png", None, bars=True)
 
 
 if __name__ == "__main__":

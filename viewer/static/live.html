@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J-lens Free Text</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<header style="border-bottom:1px solid var(--line);background:var(--surface)">
+  <h1>J-lens readout viewer · free text</h1>
+  <div class="seg" id="models"></div>
+  <span class="ctl">Panels <button class="small" id="fewer">−</button><b id="npanels">3</b><button class="small" id="more">+</button></span>
+  <label class="ctl"><input type="checkbox" id="rank"> Concept rank</label>
+  <span class="grow"></span>
+  <a href="index.html">← Precomputed prompts</a>
+</header>
+<div class="live">
+  <div class="status" id="status">Checking the backend…</div>
+  <form id="form">
+    <label>Prompt<textarea id="prompt" placeholder="Type a prompt…">After the storm the sun came out. High above the wet hills there was a curve of red, green and blue. It</textarea></label>
+    <label>Hidden concept to bold (optional)<input id="concept" value="rainbow"></label>
+    <label>Domain for "ours"<select id="domain" style="border:1px solid var(--line);border-radius:7px;padding:7px"><option>wiki</option><option selected>stories</option><option>python</option></select></label>
+    <button class="btn" id="go" style="height:36px">Read</button>
+  </form>
+  <div id="view"></div>
+</div>
+<script src="viewer.js"></script>
+<script>
+"use strict";
+const { renderFigure, defaultPanels, el } = window.Viewer;
+const LENSES = [
+  { id: "logit", label: "Logit lens" }, { id: "uniform", label: "Uniform (mixed pool)" },
+  { id: "ours_wiki", label: "Ours → wiki" }, { id: "ours_stories", label: "Ours → stories" },
+  { id: "ours_python", label: "Ours → python" },
+  { id: "uniform_wiki", label: "Uniform (wiki only)", secondary: true },
+  { id: "uniform_stories", label: "Uniform (stories only)", secondary: true },
+  { id: "uniform_python", label: "Uniform (python only)", secondary: true },
+];
+const LABELS = { "7b": "Qwen2.5-7B", "0.5b": "Qwen2.5-0.5B" };
+const state = { model: "7b", data: null, pos: 0, panels: null, rank: false, live: [] };
+
+function draw() {
+  document.querySelectorAll("#models button").forEach((b) => b.classList.toggle("on", b.dataset.m === state.model));
+  document.getElementById("npanels").textContent = state.panels ? state.panels.length : 3;
+  if (!state.data) return;
+  renderFigure(document.getElementById("view"), {
+    data: state.data, pos: state.pos, panels: state.panels, lensMeta: LENSES, showRank: state.rank,
+    modelLabel: LABELS[state.data.model],
+    onPos: (i) => { state.pos = i; draw(); },
+    onLens: (k, id) => { state.panels[k] = id; draw(); },
+    onPill: (text) => {  // append the clicked token to the prompt and read again
+      const box = document.getElementById("prompt");
+      box.value += text;
+      run();
+    },
+  });
+}
+
+async function run(e) {
+  if (e) e.preventDefault();
+  const status = document.getElementById("status");
+  status.className = "status";
+  status.textContent = "Reading…";
+  const body = { model: state.model, prompt: document.getElementById("prompt").value,
+    concept: document.getElementById("concept").value };
+  try {
+    const r = await fetch("api/readout", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body) });
+    const out = await r.json();
+    if (out.error) throw new Error(out.error);
+    const domain = document.getElementById("domain").value;
+    state.data = out;
+    state.pos = out.tokens.length - 1;
+    if (!state.panels) state.panels = defaultPanels(domain, 3);
+    status.textContent = `Backend live (${state.live.join(", ")}). Click a prompt token to read another position; click a pill to append it to the prompt.`;
+    draw();
+  } catch (err) {
+    status.className = "status off";
+    status.textContent = err.message;
+  }
+}
+
+function setPanels(n) {
+  n = Math.max(2, Math.min(4, n));
+  const cur = (state.panels || []).slice(0, n);
+  for (const x of defaultPanels(document.getElementById("domain").value, 4)) if (cur.length < n && !cur.includes(x)) cur.push(x);
+  state.panels = cur;
+  draw();
+}
+
+async function init() {
+  const status = document.getElementById("status");
+  let s = { live: false, models: [] };
+  try { s = await (await fetch("api/status")).json(); } catch (_) {}
+  state.live = s.models;
+  const seg = document.getElementById("models");
+  for (const k of ["7b", "0.5b"]) {
+    const b = el("button", "", LABELS[k].replace("Qwen2.5-", ""));
+    b.dataset.m = k;
+    b.disabled = !s.models.includes(k);
+    b.addEventListener("click", () => { state.model = k; draw(); if (state.data) run(); });
+    seg.appendChild(b);
+  }
+  document.getElementById("fewer").onclick = () => setPanels((state.panels || [0, 0, 0]).length - 1);
+  document.getElementById("more").onclick = () => setPanels((state.panels || [0, 0, 0]).length + 1);
+  document.getElementById("rank").onchange = (e) => { state.rank = e.target.checked; draw(); };
+  document.getElementById("domain").onchange = () => { state.panels = defaultPanels(document.getElementById("domain").value, (state.panels || [0, 0, 0]).length); draw(); };
+  document.getElementById("form").addEventListener("submit", run);
+  if (!s.live) {
+    status.className = "status off";
+    status.textContent = "The backend is off. Start the server with: python -m viewer.serve --live";
+    document.getElementById("go").disabled = true;
+    return;
+  }
+  if (!s.models.includes(state.model)) state.model = s.models[0];
+  status.textContent = `Backend live (${s.models.join(", ")}).`;
+  draw();
+}
+init();
+</script>
+</body>
+</html>
