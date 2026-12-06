@@ -1,8 +1,8 @@
 """How does one window's Jacobian depend on the window's length? (decides how to
-combine positions inside a window when windows have mixed lengths; see .agent/DECISIONS.md)
+combine positions inside a window when windows have mixed lengths; see README.md here)
 
-    .venv/bin/python scratch/leveling_off.py              # compute + plot (~15 min on GPU)
-    .venv/bin/python scratch/leveling_off.py --plot-only  # replot from the saved .pt
+    python -m analysis.design_checks.leveling_off              # compute + plot (~15 min on GPU)
+    python -m analysis.design_checks.leveling_off --plot-only  # replot from the saved .pt
 
 For one source token t, the estimator adds up its effect on every later token:
     S(t, T) = sum over t' in [t, T-2] of d h_target[t'] / d h_l[t]     (the "summed Jacobian")
@@ -30,7 +30,7 @@ from pathlib import Path
 
 os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
 os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
 import torch  # noqa: E402
@@ -40,7 +40,7 @@ LAYERS = (6, 12, 18)
 SKIPS = (16, 0)
 LENGTHS = sorted({t + k for t in SOURCES for k in (2, 3, 5, 9)} | {24, 32, 48, 64, 80, 96, 112, 128})
 DATA_OUT = REPO / "analysis" / "out" / "leveling_off.pt"
-FIG_OUT = REPO / ".agent" / "figures" / "leveling_off.png"
+FIG_OUT = REPO / "analysis" / "out" / "leveling_off.png"
 
 
 def compute(n_per_corpus):

@@ -1,4 +1,4 @@
-"""What did wider selection pick? Reads windows only (the confound check in EXPERIMENT_1.md)."""
+"""What did wider selection pick? Reads windows only (is the match topical rather than stylistic?)."""
 import json, sys
 sys.path.insert(0, ".")
 from transformers import AutoTokenizer

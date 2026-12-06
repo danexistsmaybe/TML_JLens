@@ -267,7 +267,7 @@ def metric_readout_agreement_on_known_cases():
 def metric_edit_prediction_is_exact_for_exact_jacobian():
     """With a position's own exact Jacobian, the part of the change that flips with the edit's
     sign must match the prediction. A single-sign error also contains curvature, which grows
-    with edit size (scratch/edit_linearity.py measures this across sizes)."""
+    with edit size (analysis/design_checks/edit_linearity.py measures this across sizes)."""
     model = Context.model
     window = small_windows("wiki", 1)[0]
     device = next(model.parameters()).device

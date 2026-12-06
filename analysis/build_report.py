@@ -1,4 +1,4 @@
-"""Builds the results page and results/REPORT.md from the test tables. Usage: scratch/build_results_page.py OUT.html"""
+"""Builds the results page and results/REPORT.md from the test tables. Usage: python -m analysis.build_report OUT.html"""
 import base64, csv, html, sys
 from pathlib import Path
 R = Path("results"); T = R / "tables"; F = R / "figures"
@@ -72,8 +72,8 @@ FIND = [
  ("Every J-lens beats the logit lens on the window metrics and on swaps.", "Those are Jacobian error, overlap and edit error. The AUC gap also favors the J-lens in all three domains, though on python the margin is narrower and the pass@10 gap doesn't separate them."),
 ]
 CAVEATS = [
- "<b>Prompts were reviewed after the run.</b> The user reviewed them on their text, without per-prompt scores, on 2026-11-15 and accepted them unchanged, so these numbers stand.",
- "<b>Stories read positions depart from the paper.</b> Each story has one added token: a pronoun where “ The” would ask the model to name the described thing, otherwise “ The”. The user reviewed these choices and kept them (2026-11-15). Python implied prompts read at the end of the code, which is closer to the paper.",
+ "<b>Prompts were reviewed after the run.</b> They were reviewed on their text, without per-prompt scores, on 2026-11-15 and accepted unchanged, so these numbers stand.",
+ "<b>Stories read positions depart from the paper.</b> Each story has one added token: a pronoun where “ The” would ask the model to name the described thing, otherwise “ The”. These choices were reviewed and kept (2026-11-15). Python implied prompts read at the end of the code, which is closer to the paper.",
  "<b>Python evaluate prompts saturate pass@10.</b> Their digit controls are as plausible as the targets, so control rates are high there. The CSV has per-type rows: on test, implied targets reach 37–41% at pass@50 under J-lenses with 0% control, against 13% for the logit lens.",
  "<b>Edit error.</b> The main size moved from 10% to 5% of activation norm before test, because an exact Jacobian already shows 24–33% error at 10%. With real lenses the two sizes give nearly the same error, so this changed little.",
  "<b>Intervals.</b> Paired differences aren't corrected for multiple comparisons. The three seeds' pools overlap, so seed spread understates true variability. Swap intervals rest on 9 templates and are wide, especially on wiki, where templates mostly score all or nothing.",
@@ -81,7 +81,7 @@ CAVEATS = [
  "<b>Scope.</b> One small model, Qwen2.5-0.5B. Jacobians were computed under NVIDIA driver 595, and scoring ran under 580. Correctness checks passed, and a cached Jacobian matched a fresh one to within 2e-4.",
 ]
 CAVEATS += [
- "<b>Depth analysis (2026-11-15).</b> Weighting settings (ESS and n) were chosen on validation at layers 12 and 18 and reused at every layer; weights are still computed per layer from that layer's features. The three swap bands (9–12, 13–16, 17–22) were set by the user before scoring, not chosen from results. Recomputing saved values at 12 and 18 reproduced them exactly.",
+ "<b>Depth analysis (2026-11-15).</b> Weighting settings (ESS and n) were chosen on validation at layers 12 and 18 and reused at every layer; weights are still computed per layer from that layer's features. The three swap bands (9–12, 13–16, 17–22) were set before scoring, not chosen from results. Recomputing saved values at 12 and 18 reproduced them exactly.",
  "<b>Antisymmetric edit error now divides by the actual change.</b> Changed 2026-11-15, after test, as a definition change only (no rerun): it used to divide by the prediction. Numbers in the tables' ± part column changed; the main edit error didn't.",
 ]
 find_html = "".join(f"<li><b>{a}</b> {b}</li>" for a, b in FIND)
@@ -141,12 +141,11 @@ depth_section = f"""<section><h2>Depth: layers 9–22 and swaps within bands</h2
 {fig("swap_bands_exp3.png", "Swap success by band of edited layers, experiment 3")}</section>"""
 
 page = f"""<title>J-lens Corpus Results</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap">
 <style>{css}</style>
 <main>
 <header><h1>Does the J-lens fitting corpus change the interpretation?</h1>
-<p>CS 6501 P10. Preliminary test results for Qwen2.5-0.5B, with prompts reviewed by the user (2026-11-15). Run 2026-11-02; depth analysis added 2026-11-15.</p></header>
+<p>CS 6501 P10. Preliminary test results for Qwen2.5-0.5B, with prompts reviewed on 2026-11-15. Run 2026-11-02; depth analysis added 2026-11-15.</p></header>
 <section><p class=lede>Weighting or selecting windows by similarity changes the lens and its readouts a lot, but changes little of what the lens retrieves. It recovers a known domain's lens from an unlabeled sample, helps somewhat on a new domain, and does nothing useful within a domain.</p>
 {fig("methods_vs_uniform.png", "Similarity and top-n minus the uniform pool, by domain and metric")}
 <h3>Main findings</h3><ol>{find_html}</ol>
@@ -159,5 +158,5 @@ page = f"""<title>J-lens Corpus Results</title>
 <p class=note>Cells show the mean ± half the 95% bootstrap interval, resampling windows, prompts or templates. Seeded lenses are averaged over 3 seeds. Jacobian error, overlap, KL and edit error average layers 12 and 18. Pass@k takes the best layer in 9–22; gaps are target minus control. Edit error is the median relative error at 5% of activation norm. Lower is better for Jacobian error, control, KL and edit error. Paired differences and every layer are in results/tables/. Runtime: about 9.4 s per window for Jacobians on one GPU; once those are cached, fitting 53 lenses at 14 layers took 52 s.</p>
 </main>"""
 Path(sys.argv[1]).write_text(page)
-md = "# Preliminary results (test, 2026-11-02)\n\nPrompts were reviewed by the user on 2026-11-15 and accepted unchanged. Figures are in `figures/`; paired differences and per-layer numbers are in `tables/`.\n\n## Main findings\n\n" + "\n".join(f"{i+1}. **{a}** {b}" for i, (a, b) in enumerate(FIND)) + "\n\n## Depth: layers 9–22 and swaps within bands\n\nEvery metric at each band layer for all 142 lens runs, plus swaps editing only 9–12, 13–16 or 17–22 (added 2026-11-15). Figures: `figures/depth_exp{1,2,3}.png`, `figures/swap_bands.png`, `figures/swap_bands_exp3.png`.\n\n" + "\n".join(f"{i+1}. **{a}** {b}" for i, (a, b) in enumerate(depth_items)) + "\n" + depth_md + "\n\n## Before relying on this\n\n" + "\n".join("- " + c.replace("<b>", "**").replace("</b>", "**") for c in CAVEATS) + "\n" + "".join(md_tables)
+md = "# Preliminary results (test, 2026-11-02)\n\nPrompts were reviewed on 2026-11-15 and accepted unchanged. Figures are in `figures/`; paired differences and per-layer numbers are in `tables/`.\n\n## Main findings\n\n" + "\n".join(f"{i+1}. **{a}** {b}" for i, (a, b) in enumerate(FIND)) + "\n\n## Depth: layers 9–22 and swaps within bands\n\nEvery metric at each band layer for all 142 lens runs, plus swaps editing only 9–12, 13–16 or 17–22 (added 2026-11-15). Figures: `figures/depth_exp{1,2,3}.png`, `figures/swap_bands.png`, `figures/swap_bands_exp3.png`.\n\n" + "\n".join(f"{i+1}. **{a}** {b}" for i, (a, b) in enumerate(depth_items)) + "\n" + depth_md + "\n\n## Before relying on this\n\n" + "\n".join("- " + c.replace("<b>", "**").replace("</b>", "**") for c in CAVEATS) + "\n" + "".join(md_tables)
 (R / "REPORT.md").write_text(md)

@@ -2,7 +2,7 @@
 
 Uses the 30-window lens of each prompt's domain. Test prompts never meet a lens here.
 
-    .venv/bin/python scratch/try_endings.py
+    python -m analysis.design_checks.try_endings
 """
 import json
 import sys

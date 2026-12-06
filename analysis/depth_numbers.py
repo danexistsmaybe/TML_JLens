@@ -1,6 +1,6 @@
 """Prints the depth numbers the report quotes, from results/tables/exp{1,2,3}.csv.
 
-    .venv/bin/python scratch/depth_numbers.py
+    python -m analysis.depth_numbers
 """
 import csv
 from pathlib import Path

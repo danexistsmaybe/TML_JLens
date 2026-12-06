@@ -7,7 +7,7 @@
     .venv/bin/python -m src.experiments run 1 --split test # the same on test. Run once settings are frozen.
     .venv/bin/python -m src.experiments sensitivity        # lens quality against number of windows
 
-Plans are in .agent/EXPERIMENT_1.md, _2.md and _3.md. In short:
+The experiments, in short:
   1. Pool of wiki + stories, deployed on wiki and on stories.
   2. The same pool, deployed on python, which it doesn't contain.
   3. Within one domain: a fit set of 1000, or the top 1000 of a much larger candidate set.

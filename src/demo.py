@@ -17,7 +17,7 @@ Why not the paper's Mars prompt? "The color of the fourth planet from the Sun is
 Mars as an intermediate, but this 0.5B model doesn't reliably answer "red" (it prefers
 blue/blank), and "Mars" never surfaces at any layer. The presets below are prompts where the
 small model gets the answer and the J-lens shows an intermediate the logit lens misses
-(see .agent/DECISIONS.md, 2026-10-25). The Mars prompt is kept as a preset for comparison.
+(found with analysis/design_checks/probe_demo_prompts.py). The Mars prompt is kept as a preset for comparison.
 """
 from __future__ import annotations
 

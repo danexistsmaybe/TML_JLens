@@ -1,9 +1,9 @@
 """Probe candidate demo prompts: J-lens vs logit lens top tokens at the last position.
 
-    .venv/bin/python scratch/probe_demo_prompts.py "prompt one" "prompt two" ...
+    python -m analysis.design_checks.probe_demo_prompts "prompt one" "prompt two" ...
 
 Uses the demo's lens (8 WikiText + 8 TinyStories windows, cached Jacobians).
-Used 2026-10-25 to pick the demo prompts (see .agent/DECISIONS.md).
+Used 2026-10-25 to pick the prompts in src/demo.py (see README.md here).
 """
 import os
 import sys
@@ -11,7 +11,7 @@ from pathlib import Path
 
 os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
 os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src import corpus  # noqa: E402
 from src.jlens import JLens  # noqa: E402

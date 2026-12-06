@@ -1,6 +1,6 @@
 # Preliminary results (test, 2026-11-02)
 
-Prompts were reviewed by the user on 2026-11-15 and accepted unchanged. Figures are in `figures/`; paired differences and per-layer numbers are in `tables/`.
+Prompts were reviewed on 2026-11-15 and accepted unchanged. Figures are in `figures/`; paired differences and per-layer numbers are in `tables/`.
 
 ## Main findings
 
@@ -70,14 +70,14 @@ Every metric at each band layer for all 142 lens runs, plus swaps editing only 9
 
 ## Before relying on this
 
-- **Prompts were reviewed after the run.** The user reviewed them on their text, without per-prompt scores, on 2026-11-15 and accepted them unchanged, so these numbers stand.
-- **Stories read positions depart from the paper.** Each story has one added token: a pronoun where “ The” would ask the model to name the described thing, otherwise “ The”. The user reviewed these choices and kept them (2026-11-15). Python implied prompts read at the end of the code, which is closer to the paper.
+- **Prompts were reviewed after the run.** They were reviewed on their text, without per-prompt scores, on 2026-11-15 and accepted unchanged, so these numbers stand.
+- **Stories read positions depart from the paper.** Each story has one added token: a pronoun where “ The” would ask the model to name the described thing, otherwise “ The”. These choices were reviewed and kept (2026-11-15). Python implied prompts read at the end of the code, which is closer to the paper.
 - **Python evaluate prompts saturate pass@10.** Their digit controls are as plausible as the targets, so control rates are high there. The CSV has per-type rows: on test, implied targets reach 37–41% at pass@50 under J-lenses with 0% control, against 13% for the logit lens.
 - **Edit error.** The main size moved from 10% to 5% of activation norm before test, because an exact Jacobian already shows 24–33% error at 10%. With real lenses the two sizes give nearly the same error, so this changed little.
 - **Intervals.** Paired differences aren't corrected for multiple comparisons. The three seeds' pools overlap, so seed spread understates true variability. Swap intervals rest on 9 templates and are wide, especially on wiki, where templates mostly score all or nothing.
 - **Wider selection is topical.** Wiki picks favor road and river articles, and 420 of 1000 sit next to another pick in the source. That may be why it does poorly.
 - **Scope.** One small model, Qwen2.5-0.5B. Jacobians were computed under NVIDIA driver 595, and scoring ran under 580. Correctness checks passed, and a cached Jacobian matched a fresh one to within 2e-4.
-- **Depth analysis (2026-11-15).** Weighting settings (ESS and n) were chosen on validation at layers 12 and 18 and reused at every layer; weights are still computed per layer from that layer's features. The three swap bands (9–12, 13–16, 17–22) were set by the user before scoring, not chosen from results. Recomputing saved values at 12 and 18 reproduced them exactly.
+- **Depth analysis (2026-11-15).** Weighting settings (ESS and n) were chosen on validation at layers 12 and 18 and reused at every layer; weights are still computed per layer from that layer's features. The three swap bands (9–12, 13–16, 17–22) were set before scoring, not chosen from results. Recomputing saved values at 12 and 18 reproduced them exactly.
 - **Antisymmetric edit error now divides by the actual change.** Changed 2026-11-15, after test, as a definition change only (no rerun): it used to divide by the prediction. Numbers in the tables' ± part column changed; the main edit error didn't.
 
 ## Experiment 1: known domains

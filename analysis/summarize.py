@@ -32,7 +32,7 @@ MAIN_LAYERS = ["12", "18"]
 SWAP_BANDS = ["b9-12", "b13-16", "b17-22"]  # src/multilayer.py
 # Per-layer metrics that also get paired differences in the CSV.
 DEPTH_METRICS = ["jacobian_error", "overlap", "sym_kl", "edit_error", "edit_antisym", "pass10_gap", "pass50_gap", "auc_gap"]
-MAIN_EDIT_FRACTION = 0.05  # moved from 10% before test: see EXPERIMENT_1.md section 4.5 and DECISIONS.md
+MAIN_EDIT_FRACTION = 0.05  # moved from 10% before test: see analysis/design_checks/edit_linearity.py
 BAND_KEYS = [str(l) for l in BAND]
 
 ROWS = {

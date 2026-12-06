@@ -5,8 +5,7 @@
     .venv/bin/python -m src.multilayer run edits      # edit error at the 12 new layers (about 7.5 GPU-hours)
 
 The lenses are the ones the main run scored (src/experiments.py builds them the same way), and
-the settings chosen on validation at layers 12 and 18 are reused at every layer. Plan:
-.agent/multi-layer-task.md.
+the settings chosen on validation at layers 12 and 18 are reused at every layer.
 
 Existing results are never touched. For each lens this writes
 results/raw/multilayer/exp<N>/<split>/<domain>/<lens>.json, keyed like the main files:

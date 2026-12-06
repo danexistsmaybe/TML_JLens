@@ -1,5 +1,5 @@
 #!/bin/bash
-# Multi-layer analysis (.agent/multi-layer-task.md): every metric at layers 9-22, and swaps within three bands.
+# Multi-layer analysis: every metric at layers 9-22, and swaps within three bands.
 # Resumable: rerun the same command after an interruption. Run detached:
 #   setsid nohup scripts/4_multilayer.sh > logs/multilayer.log 2>&1 &
 set -e
