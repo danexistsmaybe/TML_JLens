@@ -28,7 +28,7 @@ from .metrics import edit_trials, jacobian_error, readout_agreement
 from .model import load_model
 
 EXTRA_LAYERS = [l for l in BAND if l not in MAIN_LAYERS]
-SWAP_BANDS = {"b9-12": list(range(9, 13)), "b13-16": list(range(13, 17)), "b17-22": list(range(17, 23))}  # set by the user
+SWAP_BANDS = {"b9-12": list(range(9, 13)), "b13-16": list(range(13, 17)), "b17-22": list(range(17, 23))}  # set before scoring
 OUT = RAW / "multilayer"
 EXPERIMENTS = (1, 2, 3)
 

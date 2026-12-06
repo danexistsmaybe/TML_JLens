@@ -35,7 +35,7 @@ from ..model import DATA, MODEL_ID
 
 DATASET = "codeparrot/codeparrot-clean"
 SHARD = "file-000000000001.json.gz"
-REVISION = "main"  # the commit actually used is recorded in the manifest
+REVISION = "35a59fb025bc0a102f7d96eac09d145b896d487b"  # the commit used (also recorded in the manifest)
 SEED = 0
 
 N_MANIFEST = {"fit": 500, "val": 50, "test": 50}  # windows stored in data/splits.json

@@ -1,7 +1,8 @@
 """Window features: phi_i, a window's mean residual at one layer. Forward passes only.
 
 Positions are the same valid positions the Jacobian estimator uses (src/jlens.py), so a feature
-describes the activations the lens is fit on. Results are cached on /localtmp, keyed by a name.
+describes the activations the lens is fit on. Results are cached in data/features_skip16/
+(or JLENS_FEATURE_ROOT), keyed by a name.
 """
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ from .corpus import WINDOW_TOKENS, Window, window_hash
 from .jlens import SKIP_FIRST, valid_positions
 from .model import DATA, block_outputs
 
-FEATURE_ROOT = Path(os.environ.get("JLENS_FEATURE_ROOT", f"/localtmp/qeq4kh/tml-j-lens/features_skip{SKIP_FIRST}"))
+FEATURE_ROOT = Path(os.environ.get("JLENS_FEATURE_ROOT", DATA / f"features_skip{SKIP_FIRST}"))
 
 
 def mean_residuals(model, ids: torch.Tensor, layers, batch_size: int = 64) -> dict[int, torch.Tensor]:

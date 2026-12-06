@@ -9,9 +9,8 @@ keyed by window content, so a window fit once is reused by every lens that inclu
 The folder name records SKIP_FIRST, so changing it starts a new cache. If the model or the
 estimator changes, delete the folder.
 
-The cache lives on /localtmp, this machine's local disk, because it reaches hundreds of GB.
-Nothing there is backed up, but every file can be recomputed. Set JLENS_JACOBIAN_ROOT to
-put it elsewhere.
+The cache defaults to data/jacobians_skip16/ and reaches hundreds of GB (the full run is about
+209 GB). Every file can be recomputed. Set JLENS_JACOBIAN_ROOT to put it on a larger disk.
 """
 from __future__ import annotations
 
@@ -23,9 +22,10 @@ import torch
 
 from .corpus import Window
 from .jlens import SKIP_FIRST, JLens, window_jacobians
+from .model import DATA
 
-JACOBIAN_ROOT = Path(os.environ.get(
-    "JLENS_JACOBIAN_ROOT", f"/localtmp/qeq4kh/tml-j-lens/jacobians_skip{SKIP_FIRST}"))
+# About 37 GB per 1000 windows at all 23 layers; point JLENS_JACOBIAN_ROOT at a large disk if needed.
+JACOBIAN_ROOT = Path(os.environ.get("JLENS_JACOBIAN_ROOT", DATA / f"jacobians_skip{SKIP_FIRST}"))
 
 
 class JacobianStore:

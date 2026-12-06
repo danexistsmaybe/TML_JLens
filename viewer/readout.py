@@ -20,10 +20,10 @@ import torch
 
 from src.eval_prompts import word_tokens
 from src.jlens import JLens
-from src.model import decode, load_model, residuals
+from src.model import DATA, decode, load_model, residuals
 
-BIG_LENSES = Path(os.environ.get("JLENS_BIG_ROOT", "/localtmp/qeq4kh/tml-j-lens/big/Qwen2.5-7B")) / "lenses"
-SMALL_LENSES = Path(os.environ.get("JLENS_VIEWER_LENSES", "/localtmp/qeq4kh/tml-j-lens/viewer_lenses/qwen0.5b"))
+BIG_LENSES = Path(os.environ.get("JLENS_BIG_ROOT", DATA / "big" / "Qwen2.5-7B")) / "lenses"
+SMALL_LENSES = Path(os.environ.get("JLENS_VIEWER_LENSES", DATA / "lenses" / "viewer_0.5b"))
 
 MODELS = {
     "7b": {"id": "Qwen/Qwen2.5-7B", "dtype": torch.float16, "layers": [14, 21], "lens_dir": BIG_LENSES,

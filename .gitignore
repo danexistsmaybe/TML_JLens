@@ -1,13 +1,17 @@
 .agent/
+.claude/
 .venv/
 __pycache__/
 *.pt
 *.log
 
 # Large or regenerable data. data/splits.json (the split manifest) IS tracked.
-data/hf_cache/
-data/jacobians/
-data/lenses/
+# (no trailing slashes, so symlinks to another disk are ignored too)
+data/hf_cache
+data/jacobians*
+data/features*
+data/lenses
+data/big
 
 # Generated analysis output (scripts are tracked, their outputs are not)
 analysis/out/

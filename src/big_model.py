@@ -1,6 +1,6 @@
 """J-lenses for a bigger model (Qwen2.5-7B) at two layers, computed on an HPC A100.
 
-The plan, and why each step exists, is in hpc/PLAN-7b.md. In short: for each of four pools
+How to run it is in hpc/README.md. In short: for each of four pools
 (wiki, stories and python fit sets, and a mixed pool of about 333 windows from each), compare a
 lens fit on 100 random pool windows with one fit on the 100 windows most similar to a target
 domain (top-n selection, our method), plus the logit lens. Only the selected windows' Jacobians
@@ -19,7 +19,7 @@ are computed, at two layers.
 
 Settings come from environment variables so the same code runs here and on the cluster:
     JLENS_MODEL     model id (default Qwen/Qwen2.5-7B; tests here use Qwen/Qwen2.5-0.5B)
-    JLENS_BIG_ROOT  where every output goes (default /localtmp/qeq4kh/tml-j-lens/big/<model>)
+    JLENS_BIG_ROOT  where every output goes (default data/big/<model>)
     HF_HOME         model download cache (default data/hf_cache, set in src/model.py)
 
 Outputs under JLENS_BIG_ROOT:
@@ -58,8 +58,7 @@ HALF_N = 50
 LAYER_FRACTIONS = (12 / 24, 18 / 24)   # same relative depth as layers 12 and 18 of the 0.5B model
 
 MODEL_ID = os.environ.get("JLENS_MODEL", "Qwen/Qwen2.5-7B")
-ROOT = Path(os.environ.get("JLENS_BIG_ROOT",
-                           f"/localtmp/qeq4kh/tml-j-lens/big/{MODEL_ID.split('/')[-1]}"))
+ROOT = Path(os.environ.get("JLENS_BIG_ROOT", Path(__file__).resolve().parents[1] / "data" / "big" / MODEL_ID.split("/")[-1]))
 JAC_DIR = ROOT / "jacobians"
 
 

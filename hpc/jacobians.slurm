@@ -4,7 +4,7 @@
 #
 #   sbatch hpc/jacobians.slurm tf32 1     # precision, phase (1 = first 50 of every lens, 2 = all)
 #
-# Fill in the CHANGE_ME lines from `sinfo` and the user's allocation before the first submit.
+# Fill in the CHANGE_ME lines from `sinfo` and your allocation before the first submit.
 #SBATCH --job-name=jlens-7b
 #SBATCH --partition=CHANGE_ME
 #SBATCH --account=CHANGE_ME
