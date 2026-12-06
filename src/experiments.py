@@ -287,30 +287,38 @@ def experiment3_universe() -> tuple[list, dict[str, list[int]]]:
 # ---------------------------------------------------------------------------------------
 
 class Evaluator:
-    """Holds what doesn't depend on the lens: prompts, windows, activations."""
+    """Holds what doesn't depend on the lens: prompts, windows, activations.
 
-    def __init__(self, model, tok, domain: str, split: str, with_edits: bool = True):
+    layers: where the window metrics (Jacobian error, readouts, edits) are scored. The main run
+    uses MAIN_LAYERS; src/multilayer.py passes the rest of the band.
+    """
+
+    def __init__(self, model, tok, domain: str, split: str, with_edits: bool = True, layers=MAIN_LAYERS):
         self.model, self.tok, self.domain, self.split = model, tok, domain, split
+        self.layers = list(layers)
         pass_sets = json.loads((PROMPT_DIR / "pass_at_k.json").read_text())[domain]
         self.swaps = json.loads((PROMPT_DIR / "swap.json").read_text())[domain][split]
         self.items = pass_sets[split]
         self.prepared = prepare_pass(model, tok, self.items)
         self.windows = load_windows(CORPUS[domain], split) if split == "test" else validation_halves(domain)[1]
-        self.activations = window_activations(model, self.windows, MAIN_LAYERS)
-        reference_acts = window_activations(model, load_windows(CORPUS[domain], "val"), MAIN_LAYERS)
+        self.activations = window_activations(model, self.windows, self.layers)
+        reference_acts = window_activations(model, load_windows(CORPUS[domain], "val"), self.layers)
         norms = typical_norms(reference_acts)  # fixed on validation windows, for every split
-        self.alphas = {l: {f: f * norms[l] for f in EDIT_FRACTIONS} for l in MAIN_LAYERS}
+        self.alphas = {l: {f: f * norms[l] for f in EDIT_FRACTIONS} for l in self.layers}
         self.with_edits = with_edits
+
+    def edits(self, lens: JLens) -> dict:
+        return {l: [edit_trials(self.model, lens, w, l, self.alphas[l]) for w in self.windows] for l in self.layers}
 
     def score(self, lens: JLens, reference: JLens | None) -> dict:
         model, tok = self.model, self.tok
         start = time.perf_counter()
-        out = {"jacobian_error": jacobian_error(lens, self.windows, MAIN_LAYERS)}
+        out = {"jacobian_error": jacobian_error(lens, self.windows, self.layers)}
         out["pass"] = {"items": [i["intermediate"] for i in self.items], "ranks": pass_ranks(model, self.prepared, lens),
                        "types": [i["type"] for i in self.items]}
         out["swap"] = swap_results(model, tok, self.swaps, lens)
         if self.with_edits:
-            out["edits"] = {l: [edit_trials(model, lens, w, l, self.alphas[l]) for w in self.windows] for l in MAIN_LAYERS}
+            out["edits"] = self.edits(lens)
         if reference is not None:
             out["readout"] = readout_agreement(model, lens, reference, self.activations)
         out["seconds_to_score"] = time.perf_counter() - start
@@ -344,10 +352,16 @@ def reference_for(name_seed: str | None, domain: str, experiment: int, lenses: d
     return lenses[f"oracle500_disjoint[{domain}]@{name_seed or 's0'}"]
 
 
-def run_experiment(model, tok, experiment: int, split: str, force: bool = False):
-    universe = domain_universe()
-    domains = {1: EXP1_DOMAINS, 2: EXP2_DOMAINS}[experiment]
-    specs = experiment_specs(model, experiment, len(universe))
+def fit_experiment(model, experiment: int) -> tuple[dict, float, int]:
+    """Every lens of one experiment, on the GPU: (lenses by name, seconds to fit, number fit)."""
+    if experiment == 3:
+        universe, wider = experiment3_universe()
+        specs = {}
+        for domain in EXP3_DOMAINS:
+            specs.update(experiment3_specs(model, domain, len(universe), wider[domain]))
+    else:
+        universe = domain_universe()
+        specs = experiment_specs(model, experiment, len(universe))
     log(f"experiment {experiment}: {len(specs)} lenses; fitting")
     start = time.perf_counter()
     lenses = fit_many(universe, specs, BAND, log=log)
@@ -356,56 +370,43 @@ def run_experiment(model, tok, experiment: int, split: str, force: bool = False)
     for lens in lenses.values():
         on_gpu(lens)
     log(f"fit in {fit_seconds:.0f}s")
+    return lenses, fit_seconds, len(specs)
 
-    for domain in domains:
-        evaluator = None
-        for name, lens in lenses.items():
-            if not lens_applies(name, domain):
-                continue
-            path = raw_path(experiment, split, domain, name)
-            if path.exists() and not force:
-                continue
-            evaluator = evaluator or Evaluator(model, tok, domain, split)
-            seed = name.split("@")[1] if "@" in name else None
-            result = evaluator.score(lens, reference_for(seed, domain, experiment, lenses))
-            result.update(name=name, domain=domain, split=split, experiment=experiment,
-                          seconds_to_fit_all=fit_seconds, lenses_in_fit=len(specs))
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(result))
-            log(f"exp{experiment} {split} {domain} {name}: {result['seconds_to_score']:.0f}s")
+
+def experiment_runs(experiment: int, lenses: dict) -> list[tuple[str, str]]:
+    """(domain, lens name) for every lens scored in this experiment, in scoring order."""
+    if experiment == 3:
+        return [(d, n) for d in EXP3_DOMAINS for n in lenses if n == "logit" or f"[{d}]" in n]
+    domains = {1: EXP1_DOMAINS, 2: EXP2_DOMAINS}[experiment]
+    return [(d, n) for d in domains for n in lenses if lens_applies(n, d)]
+
+
+def readout_reference(experiment: int, name: str, domain: str, lenses: dict) -> JLens | None:
+    """Experiment 3 has no readout comparison: its uniform fit is itself the reference."""
+    if experiment == 3:
+        return None
+    seed = name.split("@")[1] if "@" in name else None
+    return reference_for(seed, domain, experiment, lenses)
+
+
+def run_experiment(model, tok, experiment: int, split: str, force: bool = False):
+    lenses, fit_seconds, n_specs = fit_experiment(model, experiment)
+    evaluators = {}
+    for domain, name in experiment_runs(experiment, lenses):
+        path = raw_path(experiment, split, domain, name)
+        if path.exists() and not force:
+            continue
+        if domain not in evaluators:
+            evaluators = {domain: Evaluator(model, tok, domain, split)}  # one domain's activations at a time
+        result = evaluators[domain].score(lenses[name], readout_reference(experiment, name, domain, lenses))
+        result.update(name=name, domain=domain, split=split, experiment=experiment,
+                      seconds_to_fit_all=fit_seconds, lenses_in_fit=n_specs)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(result))
+        log(f"exp{experiment} {split} {domain} {name}: {result['seconds_to_score']:.0f}s")
     del lenses
     gc.collect()
     torch.cuda.empty_cache()
-
-
-def run_experiment3(model, tok, split: str, force: bool = False):
-    universe, wider = experiment3_universe()
-    specs = {}
-    for domain in EXP3_DOMAINS:
-        specs.update(experiment3_specs(model, domain, len(universe), wider[domain]))
-    log(f"experiment 3: {len(specs)} lenses; fitting")
-    start = time.perf_counter()
-    lenses = fit_many(universe, specs, BAND, log=log)
-    fit_seconds = time.perf_counter() - start
-    lenses["logit"] = JLens.identity(BAND, model.config.hidden_size)
-    for lens in lenses.values():
-        on_gpu(lens)
-
-    for domain in EXP3_DOMAINS:
-        evaluator = None
-        for name, lens in lenses.items():
-            if name != "logit" and f"[{domain}]" not in name:
-                continue
-            path = raw_path(3, split, domain, name)
-            if path.exists() and not force:
-                continue
-            evaluator = evaluator or Evaluator(model, tok, domain, split)
-            result = evaluator.score(lens, None)
-            result.update(name=name, domain=domain, split=split, experiment=3,
-                          seconds_to_fit_all=fit_seconds, lenses_in_fit=len(specs))
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(result))
-            log(f"exp3 {split} {domain} {name}: {result['seconds_to_score']:.0f}s")
 
 
 def run_sensitivity(model, tok, split: str):
@@ -458,8 +459,6 @@ def main():
         score_candidates(model)
     elif args.command == "sensitivity":
         run_sensitivity(model, tok, args.split)
-    elif args.experiment == 3:
-        run_experiment3(model, tok, args.split, args.force)
     else:
         run_experiment(model, tok, args.experiment, args.split, args.force)
 
