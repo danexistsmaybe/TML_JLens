@@ -1,6 +1,6 @@
 """Grows each corpus's fit set to 1000 windows, and saves every usable fit window as a candidate.
 
-    .venv/bin/python -m src.extend_splits
+    .venv/bin/python -m src.prep.extend_splits
 
 Existing manifest entries never change: new windows are appended after them, and val and test
 are left alone. build_splits() can't be rerun for this, because all its choices share one random
@@ -18,21 +18,16 @@ Experiment 3 scores all candidates. Rerunning this file is safe: it gives the sa
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import random
 
 import torch
 
-from .corpus import SPLITS_PATH, WINDOW_TOKENS
-from .model import DATA, MODEL_ID
+from ..corpus import SPLITS_PATH, WINDOW_TOKENS, window_hash
+from ..model import DATA, MODEL_ID
 
 FIT_SIZE = 1000
 TINYSTORIES_FILE = "data/train-00000-of-00004-2d5a1467fff1081b.parquet"
-
-
-def window_hash(ids: list[int]) -> str:
-    return hashlib.sha256(json.dumps(ids).encode()).hexdigest()[:16]
 
 
 def candidates_from_stream(ids: list[int]) -> dict:

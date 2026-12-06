@@ -1,6 +1,6 @@
 """Builds the python domain: 128-token windows of real Python code.
 
-    .venv/bin/python -m src.python_corpus
+    .venv/bin/python -m src.prep.python_corpus
 
 Source: one shard of codeparrot/codeparrot-clean (Python files from GitHub, deduplicated).
 Output, leaving the wikitext and tinystories entries of the manifest untouched:
@@ -30,8 +30,8 @@ from collections import defaultdict
 
 import torch
 
-from .corpus import SPLITS_PATH, WINDOW_TOKENS
-from .model import DATA, MODEL_ID
+from ..corpus import SPLITS_PATH, WINDOW_TOKENS, window_hash
+from ..model import DATA, MODEL_ID
 
 DATASET = "codeparrot/codeparrot-clean"
 SHARD = "file-000000000001.json.gz"
@@ -237,7 +237,7 @@ def main():
             corpus[role].append({"source": f"python/{role}",
                                  "token_offset": int(candidates[role]["offsets"][i]),
                                  "input_ids": ids,
-                                 "sha256": hashlib.sha256(json.dumps(ids).encode()).hexdigest()[:16]})
+                                 "sha256": window_hash(ids)})
 
     manifest = json.loads(SPLITS_PATH.read_text())
     manifest["corpora"]["python"] = corpus

@@ -17,7 +17,7 @@ import torch
 
 from src import experiments as E
 from src import weighting as W
-from src.check_prompts import DOMAINS, OUT as PROMPT_DIR
+from src.eval_prompts import DOMAINS, PROMPT_DIR
 from src.corpus import CORPORA, load_windows
 from src.eval_prompts import (BAND, CORPUS, auc_of_rank, pass_ranks, pass_summary, prepare_pass, swap_results,
                               swapped_logits, lens_vectors, word_tokens)
@@ -106,7 +106,7 @@ def data_pools_and_halves():
 def prompts_splits_share_no_word_and_val_is_pinned():
     sets = json.loads((PROMPT_DIR / "pass_at_k.json").read_text())
     swaps = json.loads((PROMPT_DIR / "swap.json").read_text())
-    from src.prompt_drafts import VAL_WORDS
+    from src.prep.prompt_drafts import VAL_WORDS
     for domain in DOMAINS:
         val = {i["intermediate"].lower() for i in sets[domain]["val"]}
         test = {i["intermediate"].lower() for i in sets[domain]["test"]}

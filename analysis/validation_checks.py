@@ -23,8 +23,7 @@ import torch
 
 from analysis.summarize import MAIN_LAYERS, item_scores, load_raw, paired_bootstrap
 from src import experiments as E
-from src.check_prompts import DOMAINS, OUT as PROMPT_DIR
-from src.eval_prompts import BAND, CORPUS, pass_ranks, pass_summary, prepare_pass, swap_results
+from src.eval_prompts import BAND, CORPUS, DOMAINS, PROMPT_DIR, pass_ranks, pass_summary, prepare_pass, swap_results
 from src.fitting import fit_many
 from src.model import load_model
 

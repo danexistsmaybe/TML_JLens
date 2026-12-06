@@ -15,7 +15,7 @@ This file provides both halves:
        tinystories : TinyStories. fit <- train shard 0 (5,000 seeded stories);
                      val/test <- official validation split, partitioned BY STORY.
        python      : real Python files, split BY PROJECT; 500 fit windows. Built separately
-                     by src/python_corpus.py, which also explains its cleaning steps.
+                     by src/prep/python_corpus.py, which also explains its cleaning steps.
   2. WEIGHTING SCHEMES: a weighting scheme is any function
          scheme(windows: list[Window]) -> torch.Tensor of shape [len(windows)], >= 0
      Weights are computed BEFORE any Jacobian is touched, so a scheme can only look at
@@ -36,6 +36,11 @@ import torch
 from .model import DATA, MODEL_ID
 
 SPLITS_PATH = DATA / "splits.json"
+
+
+def window_hash(ids: list[int]) -> str:
+    """Short hash of a window's token ids: the manifest's sha256 field and the Jacobian cache key."""
+    return hashlib.sha256(json.dumps(list(ids)).encode()).hexdigest()[:16]
 WINDOW_TOKENS = 128
 CORPORA = ("wikitext", "tinystories", "python")
 ROLES = ("fit", "val", "test")
@@ -99,7 +104,7 @@ def build_splits(seed: int = 0, n_per_role: dict | None = None):
         ids = tok(text, add_special_tokens=False)["input_ids"]
         starts = sorted(rng.sample(range(0, len(ids) - WINDOW_TOKENS + 1, WINDOW_TOKENS), n))
         return [{"source": source, "token_offset": s, "input_ids": ids[s:s + WINDOW_TOKENS],
-                 "sha256": hashlib.sha256(json.dumps(ids[s:s + WINDOW_TOKENS]).encode()).hexdigest()[:16]}
+                 "sha256": window_hash(ids[s:s + WINDOW_TOKENS])}
                 for s in starts]
 
     manifest = {"seed": seed, "window_tokens": WINDOW_TOKENS, "model": MODEL_ID, "corpora": {}}

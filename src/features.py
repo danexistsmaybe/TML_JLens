@@ -10,7 +10,7 @@ from pathlib import Path
 
 import torch
 
-from .corpus import WINDOW_TOKENS, Window
+from .corpus import WINDOW_TOKENS, Window, window_hash
 from .jlens import SKIP_FIRST, valid_positions
 from .model import DATA, block_outputs
 
@@ -55,8 +55,6 @@ def load_candidates(corpus: str) -> dict:
 
 def candidate_windows(corpus: str, indices: list[int]) -> list[Window]:
     """Candidates as Window objects, with the same content hash as the manifest uses."""
-    from .extend_splits import window_hash
-
     c = load_candidates(corpus)
     out = []
     for i in indices:

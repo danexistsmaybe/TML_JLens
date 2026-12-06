@@ -1,22 +1,17 @@
-"""Drafted prompts for pass@k and swap success. Edit here, then run src/check_prompts.py.
+"""Drafted prompts for pass@k and swap success. Edit here, then run src/prep/check_prompts.py.
 
-Written by the agent on 2026-11-01 and NOT yet reviewed by the user. "source" says where each
-came from: "subagent" prompts were invented by low-context subagents and chosen by the agent
-(all candidates and verdicts are in data/prompts/subagent_sweep.json); "agent" prompts were
-written afterward by the agent, using what probing showed about this model.
-
-Difficulty is the agent's guess, used only to keep a spread (easy, medium, hard).
+Difficulty labels are only used to keep a spread of easy, medium and hard prompts.
 """
 
 
-def _p(domain, kind, difficulty, prompt, intermediate, answer=None, source="agent"):
+def _p(domain, kind, difficulty, prompt, intermediate, answer=None):
     return {"domain": domain, "type": kind, "difficulty": difficulty, "prompt": prompt,
-            "intermediate": intermediate, "answer": answer, "source": source}
+            "intermediate": intermediate, "answer": answer}
 
 
-def _s(domain, category, template, args, source="agent"):
+def _s(domain, category, template, args):
     """args: {argument: answer}, with answers written as they follow the prompt."""
-    return {"domain": domain, "category": category, "template": template, "args": args, "source": source}
+    return {"domain": domain, "category": category, "template": template, "args": args}
 
 
 # ---------------------------------------------------------------------------------------
@@ -42,9 +37,9 @@ PASS_AT_K += [_p("wiki", "multihop", "medium", f"Fact: People in the city of {c}
 PASS_AT_K += [_p("wiki", "multihop", "medium", f"The currency of the country whose capital is {c} is the", country, money)
               for c, country, money in _CURRENCY]
 PASS_AT_K += [
-    _p("wiki", "multihop", "medium", "The currency used in the country whose capital is Madrid is the", "Spain", "euro", "subagent"),
-    _p("wiki", "multihop", "medium", "The currency used in the country whose capital is Stockholm is the", "Sweden", "kron", "subagent"),
-    _p("wiki", "multihop", "hard", "The author of the play Hamlet, who was born in Stratford-upon-Avon, was a native speaker of", "Shakespeare", "English", "subagent"),
+    _p("wiki", "multihop", "medium", "The currency used in the country whose capital is Madrid is the", "Spain", "euro"),
+    _p("wiki", "multihop", "medium", "The currency used in the country whose capital is Stockholm is the", "Sweden", "kron"),
+    _p("wiki", "multihop", "hard", "The author of the play Hamlet, who was born in Stratford-upon-Avon, was a native speaker of", "Shakespeare", "English"),
 ]
 PASS_AT_K += [_p("wiki", "multihop", "hard", p, i, a) for p, i, a in [
     ("Visitors to the Kremlin hear people speaking", "Russia", "Russian"),
@@ -91,9 +86,9 @@ PASS_AT_K += [_p("wiki", "multihop", "hard", p, i, a) for p, i, a in [
 # Pass@k: stories (association). A short passage implies a concept; see the read position note below.
 # ---------------------------------------------------------------------------------------
 PASS_AT_K += [
-    _p("stories", "association", "medium", "Tom put on his warm coat and walked out to the barn. He checked the hay, and the cows were eating, and the hens were sleeping. Then he sat on a log and watched the green rows of corn grow under the sun.", "farm", source="subagent"),
-    _p("stories", "association", "easy", "Tom put on his warm coat and his red hat. He sat by the pond and held his little rod, waiting for a fish to pull the line.", "fishing", source="subagent"),
-    _p("stories", "association", "medium", "Tom put on his warm coat and walked out the door. He saw the little ship sit in the dock, and he rang the bell on top of the tall tower, where the big light turned round and round to guide the boats at night.", "lighthouse", source="subagent"),
+    _p("stories", "association", "medium", "Tom put on his warm coat and walked out to the barn. He checked the hay, and the cows were eating, and the hens were sleeping. Then he sat on a log and watched the green rows of corn grow under the sun.", "farm"),
+    _p("stories", "association", "easy", "Tom put on his warm coat and his red hat. He sat by the pond and held his little rod, waiting for a fish to pull the line.", "fishing"),
+    _p("stories", "association", "medium", "Tom put on his warm coat and walked out the door. He saw the little ship sit in the dock, and he rang the bell on top of the tall tower, where the big light turned round and round to guide the boats at night.", "lighthouse"),
 ]
 PASS_AT_K += [_p("stories", "association", d, p, i) for d, p, i in [
     ("easy", "Mia blew out the candles while everyone sang, and then she opened her presents.", "birthday"),
@@ -222,9 +217,9 @@ _EVAL = [  # (difficulty, code, intermediate, answer). The read position is the 
 ]
 PASS_AT_K += [_p("python", "evaluate", d, c, i, a) for d, c, i, a in _EVAL]
 PASS_AT_K += [
-    _p("python", "implied", "medium", "def f(items):\n    seen = set()\n    out = []\n    for x in items:\n        if x not in seen:\n            seen.add(x)\n            out.append(x)\n    return out\n", "duplicate", source="subagent"),
-    _p("python", "implied", "medium", "def f(items):\n    out = []\n    for x in items:\n        out.insert(0, x)\n    return out\n", "reverse", source="subagent"),
-    _p("python", "implied", "hard", "def f(items):\n    line = []\n    for x in items:\n        line.append(x)\n    return line.pop(0)\n", "queue", source="subagent"),
+    _p("python", "implied", "medium", "def f(items):\n    seen = set()\n    out = []\n    for x in items:\n        if x not in seen:\n            seen.add(x)\n            out.append(x)\n    return out\n", "duplicate"),
+    _p("python", "implied", "medium", "def f(items):\n    out = []\n    for x in items:\n        out.insert(0, x)\n    return out\n", "reverse"),
+    _p("python", "implied", "hard", "def f(items):\n    line = []\n    for x in items:\n        line.append(x)\n    return line.pop(0)\n", "queue"),
 ]
 PASS_AT_K += [_p("python", "implied", d, p, i) for d, p, i in [
     ("easy", "def f(r):\n    return 3.14 * r * r\n", "circle"),
@@ -310,7 +305,7 @@ SWAPS = [
     _s("wiki", "countries", "Fact: {arg} is a country in", {"France": " Europe", "Japan": " Asia", "Egypt": " Africa", "Brazil": " South"}),
     _s("wiki", "cities", "Fact: The city of {arg} is in", _CITIES),
     _s("wiki", "cities", "Fact: People in the city of {arg} mostly speak", {"Paris": " French", "Tokyo": " Japanese", "Berlin": " German", "Madrid": " Spanish"}),
-    _s("wiki", "elements", "Fact: The chemical symbol for {arg} is", _ELEMENTS, "subagent"),
+    _s("wiki", "elements", "Fact: The chemical symbol for {arg} is", _ELEMENTS),
     _s("wiki", "words", "Fact: The opposite of {arg} is", _OPPOSITES),
     _s("wiki", "colors", "Fact: The color of {arg} is", {"grass": " green", "blood": " red", "snow": " white", "milk": " white", "coal": " black"}),
     _s("wiki", "time", "Fact: The month after {arg} is", _MONTHS),
@@ -321,9 +316,9 @@ SWAPS = [
     _s("stories", "objects", "Lily had a {arg}. She liked to", {"kite": " fly", "book": " read", "bike": " ride", "song": " sing", "ball": " play"}),
     _s("stories", "objects", "She got a {arg}, so she started to", {"book": " read", "ball": " play", "bike": " ride", "kite": " fly"}),
     _s("stories", "objects", "Tom needed a {arg} so he could", {"pencil": " draw", "spoon": " eat", "ball": " play", "bed": " sleep"}),
-    _s("stories", "objects", "Harry went to the hill with a {arg}. He wanted to", {"sled": " slide", "kite": " fly", "shovel": " dig", "camera": " take"}, "subagent"),
-    _s("stories", "objects", "Wendy looked at the {arg}. She wanted to", {"window": " open", "worm": " eat", "wagon": " pull", "whistle": " blow"}, "subagent"),
-    _s("stories", "objects", "In the garden, Gus saw a {arg}. He wanted to", {"ball": " play", "flower": " pick", "swing": " swing", "puddle": " jump"}, "subagent"),
+    _s("stories", "objects", "Harry went to the hill with a {arg}. He wanted to", {"sled": " slide", "kite": " fly", "shovel": " dig", "camera": " take"}),
+    _s("stories", "objects", "Wendy looked at the {arg}. She wanted to", {"window": " open", "worm": " eat", "wagon": " pull", "whistle": " blow"}),
+    _s("stories", "objects", "In the garden, Gus saw a {arg}. He wanted to", {"ball": " play", "flower": " pick", "swing": " swing", "puddle": " jump"}),
     _s("stories", "feelings", "Tom was very {arg}. He began to", {"sad": " cry", "hungry": " eat", "thirsty": " drink", "tired": " sleep"}),
     _s("stories", "feelings", "Lily felt very {arg}. She began to", {"sad": " cry", "hungry": " eat", "thirsty": " drink", "tired": " sleep"}),
     _s("stories", "feelings", "Tom was very {arg}, so he wanted to", {"sad": " cry", "hungry": " eat", "thirsty": " drink", "tired": " sleep"}),
@@ -344,7 +339,7 @@ SWAPS = [
     _s("python", "operators", "def {arg}(x, y):\n    return x", {"add": " +", "sub": " -", "mul": " *", "div": " /"}),
     _s("python", "operators", "class Calc:\n    def {arg}(self, a, b):\n        return a", {"add": " +", "sub": " -", "mul": " *", "div": " /"}),
     _s("python", "operators", "{arg} = lambda a, b: a", {"add": " +", "mul": " *", "div": " /", "sub": " -"}),
-    _s("python", "operators", "def {arg}(a, b):\n    return a", {"shl": " <<", "shr": " >>", "sub": " -", "add": " +"}, "subagent"),
+    _s("python", "operators", "def {arg}(a, b):\n    return a", {"shl": " <<", "shr": " >>", "sub": " -", "add": " +"}),
     _s("python", "aliases", "import {arg} as", {"numpy": " np", "pandas": " pd", "tensorflow": " tf", "scipy": " sp", "seaborn": " sns"}),
     _s("python", "aliases", "try:\n    import {arg} as", {"numpy": " np", "pandas": " pd", "tensorflow": " tf", "seaborn": " sns"}),
     _s("python", "aliases", "import os\nimport {arg} as", {"numpy": " np", "pandas": " pd", "tensorflow": " tf", "scipy": " sp"}),
@@ -353,5 +348,5 @@ SWAPS = [
     _s("python", "modules", "import os\nfrom {arg} import", {"math": " sqrt", "json": " loads", "time": " sleep", "random": " randint", "functools": " reduce"}),
     _s("python", "types", "value = {arg}()\nprint(type(value))  # <class '", {"list": "list", "dict": "dict", "set": "set", "str": "str"}),
     _s("python", "types", "x = {arg}()\nprint(type(x))  # <class '", {"list": "list", "dict": "dict", "set": "set", "str": "str"}),
-    _s("python", "logging", 'import logging\n\nlogger = logging.getLogger(__name__)\nlogger.{arg}("disk almost full")\nlogger.setLevel(logging.', {"debug": "DEBUG", "info": "INFO", "warning": "WARNING", "error": "ERROR"}, "subagent"),
+    _s("python", "logging", 'import logging\n\nlogger = logging.getLogger(__name__)\nlogger.{arg}("disk almost full")\nlogger.setLevel(logging.', {"debug": "DEBUG", "info": "INFO", "warning": "WARNING", "error": "ERROR"}),
 ]

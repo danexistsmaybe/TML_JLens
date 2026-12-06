@@ -28,9 +28,8 @@ from pathlib import Path
 import torch
 
 from . import weighting as W
-from .check_prompts import DOMAINS, OUT as PROMPT_DIR
 from .corpus import load_windows
-from .eval_prompts import BAND, CORPUS, pass_ranks, prepare_pass, swap_results
+from .eval_prompts import BAND, CORPUS, DOMAINS, PROMPT_DIR, pass_ranks, prepare_pass, swap_results
 from .features import cached_features, candidate_windows, load_candidates, window_ids
 from .fitting import fit_many, load_stack
 from .jlens import JLens

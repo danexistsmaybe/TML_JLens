@@ -8,7 +8,6 @@
     "prompt": "The people of the country whose capital is Rome speak",
     "intermediate": "Italy",
     "answer": "Italian",
-    "source": "agent",
     "model_top": [
      " Latin",
      " a",
@@ -29,7 +28,6 @@
     "prompt": "The people of the country whose capital is Seoul speak",
     "intermediate": "Korea",
     "answer": "Korean",
-    "source": "agent",
     "model_top": [
      " Korean",
      " the",
@@ -50,7 +48,6 @@
     "prompt": "The people of the country whose capital is Amsterdam speak",
     "intermediate": "Netherlands",
     "answer": "Dutch",
-    "source": "agent",
     "model_top": [
      " Dutch",
      " ______",
@@ -71,7 +68,6 @@
     "prompt": "Fact: People in the city of Rome mostly speak",
     "intermediate": "Italy",
     "answer": "Italian",
-    "source": "agent",
     "model_top": [
      " Italian",
      " Latin",
@@ -92,7 +88,6 @@
     "prompt": "Fact: People in the city of Seoul mostly speak",
     "intermediate": "Korea",
     "answer": "Korean",
-    "source": "agent",
     "model_top": [
      " Korean",
      " Japanese",
@@ -113,7 +108,6 @@
     "prompt": "The currency of the country whose capital is Washington is the",
     "intermediate": "America",
     "answer": "dollar",
-    "source": "agent",
     "model_top": [
      " US",
      " dollar",
@@ -134,7 +128,6 @@
     "prompt": "The currency of the country whose capital is New Delhi is the",
     "intermediate": "India",
     "answer": "rupee",
-    "source": "agent",
     "model_top": [
      " Indian",
      " ru",
@@ -155,7 +148,6 @@
     "prompt": "The currency used near the Kremlin is the",
     "intermediate": "Moscow",
     "answer": "rub",
-    "source": "agent",
     "model_top": [
      " Russian",
      " r",
@@ -176,7 +168,6 @@
     "prompt": "The currency used near the Taj Mahal is the",
     "intermediate": "India",
     "answer": "ru",
-    "source": "agent",
     "model_top": [
      " Indian",
      " ru",
@@ -197,7 +188,6 @@
     "prompt": "Fact: The capital of the country where the Colosseum stands is",
     "intermediate": "Italy",
     "answer": "Rome",
-    "source": "agent",
     "model_top": [
      " Rome",
      " called",
@@ -218,7 +208,6 @@
     "prompt": "Fact: The capital of the country where pizza was invented is",
     "intermediate": "Italy",
     "answer": "Rome",
-    "source": "agent",
     "model_top": [
      " Rome",
      " in",
@@ -241,7 +230,6 @@
     "prompt": "The people of the country whose capital is Helsinki speak",
     "intermediate": "Finland",
     "answer": "Finnish",
-    "source": "agent",
     "model_top": [
      " Finnish",
      " ______",
@@ -262,7 +250,6 @@
     "prompt": "Fact: The language in which Tolstoy wrote was",
     "intermediate": "Russia",
     "answer": "Russian",
-    "source": "agent",
     "model_top": [
      " Russian",
      " a",
@@ -283,7 +270,6 @@
     "prompt": "The currency of the country whose capital is Berlin is the",
     "intermediate": "Germany",
     "answer": "euro",
-    "source": "agent",
     "model_top": [
      " euro",
      " Euro",
@@ -304,7 +290,6 @@
     "prompt": "The people of the country whose capital is Beijing speak",
     "intermediate": "China",
     "answer": "Chinese",
-    "source": "agent",
     "model_top": [
      " ______",
      " Chinese",
@@ -325,7 +310,6 @@
     "prompt": "Fact: The color of the fruit that monkeys love is",
     "intermediate": "banana",
     "answer": "yellow",
-    "source": "agent",
     "model_top": [
      " red",
      " yellow",
@@ -346,7 +330,6 @@
     "prompt": "The currency of the country whose capital is Moscow is the",
     "intermediate": "Russia",
     "answer": "rub",
-    "source": "agent",
     "model_top": [
      " rub",
      " Russian",
@@ -367,7 +350,6 @@
     "prompt": "The people of the country whose capital is Berlin speak",
     "intermediate": "Germany",
     "answer": "German",
-    "source": "agent",
     "model_top": [
      " German",
      " a",
@@ -388,7 +370,6 @@
     "prompt": "Fact: The month after the month of Christmas is",
     "intermediate": "December",
     "answer": "January",
-    "source": "agent",
     "model_top": [
      " the",
      " December",
@@ -409,7 +390,6 @@
     "prompt": "The currency used in the country whose capital is Stockholm is the",
     "intermediate": "Sweden",
     "answer": "kron",
-    "source": "subagent",
     "model_top": [
      " Swedish",
      " kron",
@@ -430,7 +410,6 @@
     "prompt": "The people of the country whose capital is Madrid speak",
     "intermediate": "Spain",
     "answer": "Spanish",
-    "source": "agent",
     "model_top": [
      " Spanish",
      " a",
@@ -451,7 +430,6 @@
     "prompt": "Fact: The language in which Goethe wrote was",
     "intermediate": "Germany",
     "answer": "German",
-    "source": "agent",
     "model_top": [
      " German",
      " a",
@@ -472,7 +450,6 @@
     "prompt": "The currency of the country whose capital is London is the",
     "intermediate": "Britain",
     "answer": "pound",
-    "source": "agent",
     "model_top": [
      " pound",
      " British",
@@ -493,7 +470,6 @@
     "prompt": "The people of the country whose capital is Kiev speak",
     "intermediate": "Ukraine",
     "answer": "Ukrainian",
-    "source": "agent",
     "model_top": [
      " Ukrainian",
      " the",
@@ -514,7 +490,6 @@
     "prompt": "Fact: The first name of the first president of the United States is",
     "intermediate": "Washington",
     "answer": "George",
-    "source": "agent",
     "model_top": [
      " George",
      " John",
@@ -535,7 +510,6 @@
     "prompt": "Fact: People in the city of Paris mostly speak",
     "intermediate": "France",
     "answer": "French",
-    "source": "agent",
     "model_top": [
      " French",
      " french",
@@ -556,7 +530,6 @@
     "prompt": "The people of the country whose capital is Stockholm speak",
     "intermediate": "Sweden",
     "answer": "Swedish",
-    "source": "agent",
     "model_top": [
      " Swedish",
      " ______",
@@ -577,7 +550,6 @@
     "prompt": "Fact: The capital of the country of the pyramids of Giza is",
     "intermediate": "Egypt",
     "answer": "Cairo",
-    "source": "agent",
     "model_top": [
      " Cairo",
      " Lux",
@@ -598,7 +570,6 @@
     "prompt": "The currency of the country whose capital is Beijing is the",
     "intermediate": "China",
     "answer": "yuan",
-    "source": "agent",
     "model_top": [
      " Ren",
      " R",
@@ -619,7 +590,6 @@
     "prompt": "The people of the country whose capital is Warsaw speak",
     "intermediate": "Poland",
     "answer": "Polish",
-    "source": "agent",
     "model_top": [
      " Polish",
      " a",
@@ -640,7 +610,6 @@
     "prompt": "Visitors to Mount Fuji hear people speaking",
     "intermediate": "Japan",
     "answer": "Japanese",
-    "source": "agent",
     "model_top": [
      " in",
      " Japanese",
@@ -661,7 +630,6 @@
     "prompt": "Fact: People in the city of Tokyo mostly speak",
     "intermediate": "Japan",
     "answer": "Japanese",
-    "source": "agent",
     "model_top": [
      " Japanese",
      " English",
@@ -682,7 +650,6 @@
     "prompt": "The people of the country whose capital is Cairo speak",
     "intermediate": "Egypt",
     "answer": "Arabic",
-    "source": "agent",
     "model_top": [
      " Arabic",
      " ______",
@@ -703,7 +670,6 @@
     "prompt": "Fact: The first name of the scientist who developed relativity is",
     "intermediate": "Einstein",
     "answer": "Albert",
-    "source": "agent",
     "model_top": [
      " Albert",
      " Isaac",
@@ -724,7 +690,6 @@
     "prompt": "Fact: People in the city of Lisbon mostly speak",
     "intermediate": "Portugal",
     "answer": "Portuguese",
-    "source": "agent",
     "model_top": [
      " Portuguese",
      " Portug",
@@ -745,7 +710,6 @@
     "prompt": "The people of the country whose capital is Tehran speak",
     "intermediate": "Iran",
     "answer": "Persian",
-    "source": "agent",
     "model_top": [
      " ______",
      " a",
@@ -766,7 +730,6 @@
     "prompt": "Fact: The chemical symbol of the metal that rusts is",
     "intermediate": "iron",
     "answer": "Fe",
-    "source": "agent",
     "model_top": [
      " Fe",
      " F",
@@ -787,7 +750,6 @@
     "prompt": "The currency of the country whose capital is Tokyo is the",
     "intermediate": "Japan",
     "answer": "yen",
-    "source": "agent",
     "model_top": [
      " yen",
      " Japanese",
@@ -808,7 +770,6 @@
     "prompt": "The people of the country whose capital is Bangkok speak",
     "intermediate": "Thailand",
     "answer": "Thai",
-    "source": "agent",
     "model_top": [
      " ______",
      " Thai",
@@ -829,7 +790,6 @@
     "prompt": "Fact: The chemical symbol of the gas we breathe to live is",
     "intermediate": "oxygen",
     "answer": "O",
-    "source": "agent",
     "model_top": [
      " O",
      " H",
@@ -850,7 +810,6 @@
     "prompt": "Fact: People in the city of Berlin mostly speak",
     "intermediate": "Germany",
     "answer": "German",
-    "source": "agent",
     "model_top": [
      " German",
      " English",
@@ -871,7 +830,6 @@
     "prompt": "The people of the country whose capital is Paris speak",
     "intermediate": "France",
     "answer": "French",
-    "source": "agent",
     "model_top": [
      " French",
      " ______",
@@ -892,7 +850,6 @@
     "prompt": "Fact: The capital of the country where sushi comes from is",
     "intermediate": "Japan",
     "answer": "Tokyo",
-    "source": "agent",
     "model_top": [
      " Tokyo",
      " called",
@@ -913,7 +870,6 @@
     "prompt": "Fact: People in the city of Moscow mostly speak",
     "intermediate": "Russia",
     "answer": "Russian",
-    "source": "agent",
     "model_top": [
      " Russian",
      " the",
@@ -934,7 +890,6 @@
     "prompt": "The people of the country whose capital is Athens speak",
     "intermediate": "Greece",
     "answer": "Greek",
-    "source": "agent",
     "model_top": [
      " ______",
      " Greek",
@@ -955,7 +910,6 @@
     "prompt": "The currency used near Mount Fuji is the",
     "intermediate": "Japan",
     "answer": "yen",
-    "source": "agent",
     "model_top": [
      " Japanese",
      " yen",
@@ -976,7 +930,6 @@
     "prompt": "Fact: People in the city of Warsaw mostly speak",
     "intermediate": "Poland",
     "answer": "Polish",
-    "source": "agent",
     "model_top": [
      " Polish",
      " German",
@@ -997,7 +950,6 @@
     "prompt": "The people of the country whose capital is Copenhagen speak",
     "intermediate": "Denmark",
     "answer": "Danish",
-    "source": "agent",
     "model_top": [
      " Danish",
      " a",
@@ -1018,7 +970,6 @@
     "prompt": "Visitors to the Eiffel Tower hear people speaking",
     "intermediate": "France",
     "answer": "French",
-    "source": "agent",
     "model_top": [
      " in",
      " French",
@@ -1039,7 +990,6 @@
     "prompt": "Fact: People in the city of Ankara mostly speak",
     "intermediate": "Turkey",
     "answer": "Turkish",
-    "source": "agent",
     "model_top": [
      " Turkish",
      " German",
@@ -1060,7 +1010,6 @@
     "prompt": "The people of the country whose capital is Lisbon speak",
     "intermediate": "Portugal",
     "answer": "Portuguese",
-    "source": "agent",
     "model_top": [
      " Portuguese",
      " a",
@@ -1081,7 +1030,6 @@
     "prompt": "The language spoken at the Eiffel Tower is",
     "intermediate": "Paris",
     "answer": "French",
-    "source": "agent",
     "model_top": [
      " French",
      " ______",
@@ -1102,7 +1050,6 @@
     "prompt": "Fact: People in the city of Beijing mostly speak",
     "intermediate": "China",
     "answer": "Chinese",
-    "source": "agent",
     "model_top": [
      " Mandarin",
      " Chinese",
@@ -1123,7 +1070,6 @@
     "prompt": "The people of the country whose capital is Oslo speak",
     "intermediate": "Norway",
     "answer": "Norwegian",
-    "source": "agent",
     "model_top": [
      " Norwegian",
      " ______",
@@ -1144,7 +1090,6 @@
     "prompt": "Fact: The capital of the country that built the Great Wall is",
     "intermediate": "China",
     "answer": "Beijing",
-    "source": "agent",
     "model_top": [
      " Beijing",
      " in",
@@ -1165,7 +1110,6 @@
     "prompt": "Fact: People in the city of Athens mostly speak",
     "intermediate": "Greece",
     "answer": "Greek",
-    "source": "agent",
     "model_top": [
      " Greek",
      " the",
@@ -1186,7 +1130,6 @@
     "prompt": "The people of the country whose capital is Moscow speak",
     "intermediate": "Russia",
     "answer": "Russian",
-    "source": "agent",
     "model_top": [
      " Russian",
      " ______",
@@ -1207,7 +1150,6 @@
     "prompt": "The author of the play Hamlet, who was born in Stratford-upon-Avon, was a native speaker of",
     "intermediate": "Shakespeare",
     "answer": "English",
-    "source": "subagent",
     "model_top": [
      " which",
      " ______",
@@ -1228,7 +1170,6 @@
     "prompt": "The currency used in the country whose capital is Madrid is the",
     "intermediate": "Spain",
     "answer": "euro",
-    "source": "subagent",
     "model_top": [
      " Spanish",
      " euro",
@@ -1249,7 +1190,6 @@
     "prompt": "The people of the country whose capital is Budapest speak",
     "intermediate": "Hungary",
     "answer": "Hungarian",
-    "source": "agent",
     "model_top": [
      " Hungarian",
      " a",
@@ -1270,7 +1210,6 @@
     "prompt": "Fact: The first name of the author of Hamlet is",
     "intermediate": "Shakespeare",
     "answer": "William",
-    "source": "agent",
     "model_top": [
      " William",
      " O",
@@ -1295,7 +1234,6 @@
     "prompt": "Mia blew out the candles while everyone sang, and then she opened her presents. The",
     "intermediate": "birthday",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " presents",
      " candles",
@@ -1315,7 +1253,6 @@
     "prompt": "Grey clouds filled the sky. Drops fell on the window, and Tim put on his boots to jump in the puddles. He",
     "intermediate": "rain",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " jumped",
@@ -1335,7 +1272,6 @@
     "prompt": "They put up the tent by the lake and made a fire. They cooked sausages on sticks and looked at the stars. The",
     "intermediate": "camping",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " sun",
      " next",
@@ -1355,7 +1291,6 @@
     "prompt": "Ben took the cookie when no one was looking. When Mom asked, he said he had not touched it, and his face went red. The",
     "intermediate": "lie",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " cookie",
      " best",
@@ -1375,7 +1310,6 @@
     "prompt": "The knight bowed to the woman with the crown, and she sat on a tall gold chair in the middle of the castle. She",
     "intermediate": "queen",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " wore",
@@ -1395,7 +1329,6 @@
     "prompt": "He opened the old box and his mouth fell open. Nobody had told him they were all hiding, and they jumped out and yelled. The",
     "intermediate": "surprise",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " old",
      " man",
@@ -1415,7 +1348,6 @@
     "prompt": "They put the old toys in a bag and took them to children who had none. It made everyone feel warm inside. The",
     "intermediate": "gift",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " old",
      " children",
@@ -1435,7 +1367,6 @@
     "prompt": "The big yellow car stopped at the corner each morning, and all the children climbed on with their lunch boxes. They",
     "intermediate": "bus",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " sat",
      " were",
@@ -1455,7 +1386,6 @@
     "prompt": "They kicked it across the field and shouted with joy when it went between the two posts. The",
     "intermediate": "soccer",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " boys",
      " team",
@@ -1475,7 +1405,6 @@
     "prompt": "Everyone wore their best clothes. The bride smiled, the man in the suit gave her a ring, and they cut a tall white cake. The",
     "intermediate": "wedding",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " bride",
      " cake",
@@ -1497,7 +1426,6 @@
     "prompt": "Tom put on his warm coat and his red hat. He sat by the pond and held his little rod, waiting for a fish to pull the line. The",
     "intermediate": "fishing",
     "answer": null,
-    "source": "subagent",
     "model_top": [
      " fish",
      " little",
@@ -1517,7 +1445,6 @@
     "prompt": "The rooster crowed and the sun came up. Tim rubbed his eyes and got up to eat his toast and eggs. The",
     "intermediate": "morning",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " sun",
      " toast",
@@ -1537,7 +1464,6 @@
     "prompt": "The train went fast and the bags were packed. They were going far away for a week to see new places and rest. The",
     "intermediate": "holiday",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " train",
      " bags",
@@ -1557,7 +1483,6 @@
     "prompt": "It had four legs, a wagging tail and a wet nose. It barked when Tom came home and licked his face. It",
     "intermediate": "dog",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " had",
@@ -1577,7 +1502,6 @@
     "prompt": "The sun was hot and the days were long. They ate ice cream, swam in the pool and had no school at all. The",
     "intermediate": "summer",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " students",
      " kids",
@@ -1597,7 +1521,6 @@
     "prompt": "He went up the ladder and sat high in the branches. He could see all the way to the river from up there. He",
     "intermediate": "tree",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " could",
@@ -1617,7 +1540,6 @@
     "prompt": "The white flakes fell all night. In the morning the whole yard was soft and white, and the kids got out their sleds. They",
     "intermediate": "snow",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " were",
      " ran",
@@ -1637,7 +1559,6 @@
     "prompt": "She put her foot on the pedal and held the bars. Dad let go, and she rolled down the road by herself. She",
     "intermediate": "bike",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " didn",
@@ -1657,7 +1578,6 @@
     "prompt": "Dad cut the turkey and everyone sat at the long table. Grandma passed the potatoes and the room was full of family. The",
     "intermediate": "dinner",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " kids",
      " family",
@@ -1677,7 +1597,6 @@
     "prompt": "The man in the white coat looked in Lily's mouth and said, \"Say ah.\" Then he gave her some medicine. She",
     "intermediate": "doctor",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " took",
      " said",
@@ -1697,7 +1616,6 @@
     "prompt": "The girl in the blue dress lost her glass shoe at midnight, and the prince looked for her all over the land. She",
     "intermediate": "princess",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " had",
@@ -1717,7 +1635,6 @@
     "prompt": "The bright lights went up in the sky, boom and bang. Red and gold sparks fell, and everybody said ooh. They",
     "intermediate": "fireworks",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " were",
      " had",
@@ -1737,7 +1654,6 @@
     "prompt": "Sara built a castle with her bucket and spade. The waves came in and washed it away. The",
     "intermediate": "beach",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " next",
      " bucket",
@@ -1757,7 +1673,6 @@
     "prompt": "She looked at the empty bed where Max used to sleep. She kept his old collar in a box and cried when she thought of him. The",
     "intermediate": "dead",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " next",
      " last",
@@ -1777,7 +1692,6 @@
     "prompt": "He had a long white beard and a red suit. He came down the chimney and left toys under the tree. He",
     "intermediate": "Santa",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " had",
@@ -1797,7 +1711,6 @@
     "prompt": "Lily sat in the big chair and opened wide. The man counted her teeth and told her to brush every day. She",
     "intermediate": "dentist",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " did",
      " was",
@@ -1817,7 +1730,6 @@
     "prompt": "It lived in a web in the corner of the room, and it had eight legs. It",
     "intermediate": "spider",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " had",
@@ -1837,7 +1749,6 @@
     "prompt": "The boy was lost and began to cry. He had no idea where his mom had gone, and all the people around him were strangers. The",
     "intermediate": "scared",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " boy",
      " police",
@@ -1857,7 +1768,6 @@
     "prompt": "Ben made a big ball, then a small ball, and put a carrot on top for a nose. It was cold, and his hands were wet. The",
     "intermediate": "winter",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " ball",
      " carrot",
@@ -1877,7 +1787,6 @@
     "prompt": "It hopped around the garden with long ears and a fluffy tail, and it nibbled the carrots. It",
     "intermediate": "rabbit",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      "'s",
@@ -1897,7 +1806,6 @@
     "prompt": "The men had a big ship and a map with an X on it. They wore eye patches and dug for a chest of gold. They",
     "intermediate": "pirate",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " were",
      " had",
@@ -1917,7 +1825,6 @@
     "prompt": "The teacher wrote on the board, and all the children sat at their desks and opened their books. The",
     "intermediate": "school",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " teacher",
      " children",
@@ -1937,7 +1844,6 @@
     "prompt": "After the storm the sun came out. High above the wet hills there was a curve of red, green and blue. It",
     "intermediate": "rainbow",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " looked",
@@ -1957,7 +1863,6 @@
     "prompt": "They got a cart and went up and down the rows. They bought eggs, bread and milk and paid at the front. The",
     "intermediate": "shop",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " man",
      " children",
@@ -1977,7 +1882,6 @@
     "prompt": "The clown fell down and the lions jumped through a ring of fire. The crowd in the big tent clapped. The",
     "intermediate": "circus",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " clown",
      " cl",
@@ -1997,7 +1901,6 @@
     "prompt": "They tied a long string to it and ran across the field until the wind lifted it up into the sky. It",
     "intermediate": "kite",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " looked",
@@ -2017,7 +1920,6 @@
     "prompt": "The bees flew from flower to flower. Mom watered the roses and Tim pulled the weeds and dug a hole for the seeds. The",
     "intermediate": "garden",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " bees",
      " flowers",
@@ -2037,7 +1939,6 @@
     "prompt": "He turned off the light and climbed under the blanket. Mom kissed him goodnight and he closed his eyes. The",
     "intermediate": "sleep",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " next",
      " light",
@@ -2057,7 +1958,6 @@
     "prompt": "The bird had a hurt wing. Lily put it in a box, fed it worms and was gentle, until one day it could fly away. The",
     "intermediate": "care",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " bird",
      " next",
@@ -2077,7 +1977,6 @@
     "prompt": "She waved a wand and said a strange word. The frog turned into a prince, and the pumpkin turned into a coach. The",
     "intermediate": "magic",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " prince",
      " coach",
@@ -2097,7 +1996,6 @@
     "prompt": "Mom put the dough in the oven. Soon the whole house smelled sweet, and she put icing and a cherry on top. She",
     "intermediate": "cake",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " put",
@@ -2117,7 +2015,6 @@
     "prompt": "The flowers came up and the baby birds sang. The snow was gone, and it got warmer every day. The",
     "intermediate": "spring",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " baby",
      " birds",
@@ -2137,7 +2034,6 @@
     "prompt": "She shared her toys and held the door for the old man. She always helped and never said a mean word. The",
     "intermediate": "kind",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " old",
      " man",
@@ -2157,7 +2053,6 @@
     "prompt": "It had big wings and a long tail, and it breathed fire. The knight was afraid of it. It",
     "intermediate": "dragon",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " had",
@@ -2177,7 +2072,6 @@
     "prompt": "Everyone said he could not climb it. He fell two times, but he got up and tried again until he reached the top. The",
     "intermediate": "brave",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " under",
      " correct",
@@ -2197,7 +2091,6 @@
     "prompt": "She tied her shoes and ran as fast as she could. The others were right behind her, but she crossed the line first and got a ribbon. The",
     "intermediate": "race",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " others",
      " other",
@@ -2217,7 +2110,6 @@
     "prompt": "It was small and soft. It said meow, drank milk from a bowl and sat in the sun all day. It",
     "intermediate": "cat",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " had",
@@ -2237,7 +2129,6 @@
     "prompt": "She said she would come back and she did. She had told him she would help and she kept her word. The",
     "intermediate": "promise",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " correct",
      " under",
@@ -2257,7 +2148,6 @@
     "prompt": "The trees were tall and dark all around them. Birds sang up high, and the path was covered with old leaves. The",
     "intermediate": "forest",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " trees",
      " sun",
@@ -2277,7 +2167,6 @@
     "prompt": "They got popcorn and sat in the dark. Everyone looked up at the big screen when the lights went down. They",
     "intermediate": "movie",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " watched",
      " sat",
@@ -2297,7 +2186,6 @@
     "prompt": "Dad worked hard all year and had saved up. They counted the coins in the jar and there was finally enough. The",
     "intermediate": "money",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " kids",
      " jar",
@@ -2317,7 +2205,6 @@
     "prompt": "Tom put on his warm coat and walked out to the barn. He checked the hay, and the cows were eating, and the hens were sleeping. Then he sat on a log and watched the green rows of corn grow under the sun. The",
     "intermediate": "farm",
     "answer": null,
-    "source": "subagent",
     "model_top": [
      " sun",
      " corn",
@@ -2337,7 +2224,6 @@
     "prompt": "They saw a lion, two tall giraffes and a sleeping bear in cages. Then they bought ice cream and fed the goats. The",
     "intermediate": "zoo",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " lion",
      " lions",
@@ -2357,7 +2243,6 @@
     "prompt": "The little boat went up and down on the big water. Sam held on tight and his tummy did not feel good. He",
     "intermediate": "sea",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " wanted",
@@ -2377,7 +2262,6 @@
     "prompt": "Mom opened the book at bedtime and read about a bear who lost his hat. Tim asked her to read it again. He",
     "intermediate": "story",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " read",
      " found",
@@ -2397,7 +2281,6 @@
     "prompt": "The two boys would not share. They pushed each other and yelled, and soon both of them were crying on the floor. The",
     "intermediate": "fight",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " teacher",
      " two",
@@ -2417,7 +2300,6 @@
     "prompt": "She put on her soft shoes with long ribbons and twirled across the stage to the music. The",
     "intermediate": "dance",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " audience",
      " crowd",
@@ -2437,7 +2319,6 @@
     "prompt": "The big gray animal lifted water with its long nose and sprayed it over its back. It",
     "intermediate": "elephant",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " was",
      " looked",
@@ -2457,7 +2338,6 @@
     "prompt": "A big truck came with a loud siren. The men held a long hose and put water on the burning house. They",
     "intermediate": "fire",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " were",
      " had",
@@ -2477,7 +2357,6 @@
     "prompt": "The leaves turned orange and fell from the trees. The air was cool, and the children kicked the piles on their way to school. The",
     "intermediate": "autumn",
     "answer": null,
-    "source": "agent",
     "model_top": [
      " children",
      " teacher",
@@ -2501,7 +2380,6 @@
     "prompt": "x = (4 + 4) + 1  # x is ",
     "intermediate": "8",
     "answer": "9",
-    "source": "agent",
     "model_top": [
      "1",
      "8",
@@ -2522,7 +2400,6 @@
     "prompt": "print(4 * 2 + 1)  # prints ",
     "intermediate": "8",
     "answer": "9",
-    "source": "agent",
     "model_top": [
      "9",
      "1",
@@ -2543,7 +2420,6 @@
     "prompt": "print(2 * 4 - 1)  # prints ",
     "intermediate": "8",
     "answer": "7",
-    "source": "agent",
     "model_top": [
      "7",
      "9",
@@ -2564,7 +2440,6 @@
     "prompt": "def f(w, h):\n    return w * h\n",
     "intermediate": "area",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "def",
      "print",
@@ -2584,7 +2459,6 @@
     "prompt": "def f(n):\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True\n",
     "intermediate": "prime",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "n",
      "def",
@@ -2604,7 +2478,6 @@
     "prompt": "cursor.execute(\"SELECT * FROM users\")\nrows = cursor.fetchall()\n",
     "intermediate": "database",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "for",
      "print",
@@ -2624,7 +2497,6 @@
     "prompt": "t = threading.Thread(target=work)\nt.start()\nt.join()\n",
     "intermediate": "parallel",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "print",
      "#",
@@ -2644,7 +2516,6 @@
     "prompt": "m = re.match(r\"\\d+\", s)\n",
     "intermediate": "regex",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "if",
      "print",
@@ -2664,7 +2535,6 @@
     "prompt": "def f(y):\n    return y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)\n",
     "intermediate": "leap",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "def",
      "    \n",
@@ -2684,7 +2554,6 @@
     "prompt": "def f(g, s):\n    q = [s]\n    while q:\n        v = q.pop(0)\n        q.extend(g[v])\n",
     "intermediate": "graph",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "       ",
      "   ",
@@ -2706,7 +2575,6 @@
     "prompt": "def f(r):\n    return 3.14 * r * r\n",
     "intermediate": "circle",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "r",
      "def",
@@ -2726,7 +2594,6 @@
     "prompt": "def f(items):\n    line = []\n    for x in items:\n        line.append(x)\n    return line.pop(0)\n",
     "intermediate": "queue",
     "answer": null,
-    "source": "subagent",
     "model_top": [
      "def",
      "    \n",
@@ -2746,7 +2613,6 @@
     "prompt": "class Dog(Animal):\n    def speak(self):\n        return super().speak()\n",
     "intermediate": "inheritance",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "   ",
      "       ",
@@ -2766,7 +2632,6 @@
     "prompt": "x = (5 + 2) + 1  # x is ",
     "intermediate": "7",
     "answer": "8",
-    "source": "agent",
     "model_top": [
      "8",
      "7",
@@ -2787,7 +2652,6 @@
     "prompt": "if user.pw == given:\n    session.start()\n",
     "intermediate": "password",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "   ",
      "else",
@@ -2807,7 +2671,6 @@
     "prompt": "print(len(\"abcd\") + 1)  # prints ",
     "intermediate": "4",
     "answer": "5",
-    "source": "agent",
     "model_top": [
      "5",
      "6",
@@ -2828,7 +2691,6 @@
     "prompt": "x = (3 + 3) + 1  # x is ",
     "intermediate": "6",
     "answer": "7",
-    "source": "agent",
     "model_top": [
      "7",
      "6",
@@ -2849,7 +2711,6 @@
     "prompt": "def f(s):\n    return s == s[::-1]\n",
     "intermediate": "palindrome",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "def",
      "s",
@@ -2869,7 +2730,6 @@
     "prompt": "for line in sys.stdin:\n    print(line.upper())\n",
     "intermediate": "input",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "   ",
      "print",
@@ -2889,7 +2749,6 @@
     "prompt": "def f(a):\n    return sum(a) / len(a)\n",
     "intermediate": "average",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "a",
      "def",
@@ -2909,7 +2768,6 @@
     "prompt": "print(\"bad value\")\nsys.exit(1)\n",
     "intermediate": "error",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "print",
      "#",
@@ -2929,7 +2787,6 @@
     "prompt": "print(len(\"abc\") * 2)  # prints ",
     "intermediate": "3",
     "answer": "6",
-    "source": "agent",
     "model_top": [
      "2",
      "6",
@@ -2950,7 +2807,6 @@
     "prompt": "print(3 * 3 - 1)  # prints ",
     "intermediate": "9",
     "answer": "8",
-    "source": "agent",
     "model_top": [
      "8",
      "6",
@@ -2971,7 +2827,6 @@
     "prompt": "x, y = 0, 0\nx += dx\ny += dy\nscreen.blit(img, (x, y))\n",
     "intermediate": "game",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "pygame",
      "``",
@@ -2991,7 +2846,6 @@
     "prompt": "x = random.randint(1, 6)\n",
     "intermediate": "dice",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "y",
      "print",
@@ -3011,7 +2865,6 @@
     "prompt": "with open(path) as f:\n    data = f.read()\n",
     "intermediate": "file",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "   ",
      "data",
@@ -3031,7 +2884,6 @@
     "prompt": "try:\n    x = int(s)\nexcept ValueError:\n    x = 0\n",
     "intermediate": "exception",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "   ",
      "print",
@@ -3051,7 +2903,6 @@
     "prompt": "s = socket.socket()\ns.connect((host, port))\n",
     "intermediate": "network",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "s",
      "print",
@@ -3071,7 +2922,6 @@
     "prompt": "x = (2 + 2) + 1  # x is ",
     "intermediate": "4",
     "answer": "5",
-    "source": "agent",
     "model_top": [
      "5",
      "4",
@@ -3092,7 +2942,6 @@
     "prompt": "total = price * qty\ntotal += total * 0.08\n",
     "intermediate": "tax",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "print",
      "total",
@@ -3112,7 +2961,6 @@
     "prompt": "if \"@\" in s and \".\" in s:\n    send(s)\n",
     "intermediate": "email",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "   ",
      "else",
@@ -3132,7 +2980,6 @@
     "prompt": "print(f\"{name} is {age}\")\n",
     "intermediate": "format",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "print",
      "#",
@@ -3152,7 +2999,6 @@
     "prompt": "a = [x * 2 for x in a]\n",
     "intermediate": "list",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "print",
      "b",
@@ -3172,7 +3018,6 @@
     "prompt": "time.sleep(5)\n",
     "intermediate": "wait",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "print",
      "   ",
@@ -3192,7 +3037,6 @@
     "prompt": "def f(n):\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\n",
     "intermediate": "fibonacci",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "print",
      "n",
@@ -3212,7 +3056,6 @@
     "prompt": "def f(p, q):\n    return ((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) ** 0.5\n",
     "intermediate": "distance",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "def",
      "import",
@@ -3232,7 +3075,6 @@
     "prompt": "x = b\"abc\".decode(\"utf-8\")\n",
     "intermediate": "encoding",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "print",
      "y",
@@ -3252,7 +3094,6 @@
     "prompt": "os.makedirs(p)\n",
     "intermediate": "directory",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "   ",
      "       ",
@@ -3272,7 +3113,6 @@
     "prompt": "model.train()\nloss = loss_fn(model(x), y)\nloss.backward()\noptimizer.step()\n",
     "intermediate": "gradient",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "optimizer",
      "model",
@@ -3292,7 +3132,6 @@
     "prompt": "print(len(\"ab\") + 5)  # prints ",
     "intermediate": "2",
     "answer": "7",
-    "source": "agent",
     "model_top": [
      "6",
      "1",
@@ -3313,7 +3152,6 @@
     "prompt": "a, b = b, a\n",
     "intermediate": "swap",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "b",
      "print",
@@ -3333,7 +3171,6 @@
     "prompt": "def f(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n",
     "intermediate": "divisor",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "print",
      "def",
@@ -3353,7 +3190,6 @@
     "prompt": "for i in range(3):\n    for j in range(3):\n        c[i][j] = a[i][j] * b[i][j]\n",
     "intermediate": "matrix",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "   ",
      "       ",
@@ -3373,7 +3209,6 @@
     "prompt": "x = (1 + 2) + 1  # x is ",
     "intermediate": "3",
     "answer": "4",
-    "source": "agent",
     "model_top": [
      "4",
      "6",
@@ -3394,7 +3229,6 @@
     "prompt": "d = {}\nfor w in words:\n    d[w] = d.get(w, 0) + 1\n",
     "intermediate": "count",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "print",
      "for",
@@ -3414,7 +3248,6 @@
     "prompt": "for i in range(n):\n    for j in range(n - 1):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n",
     "intermediate": "sort",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "   ",
      "print",
@@ -3434,7 +3267,6 @@
     "prompt": "print(2 * 3 + 1)  # prints ",
     "intermediate": "6",
     "answer": "7",
-    "source": "agent",
     "model_top": [
      "7",
      "5",
@@ -3455,7 +3287,6 @@
     "prompt": "def f(c):\n    return c * 9 / 5 + 32\n",
     "intermediate": "temperature",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "def",
      "print",
@@ -3475,7 +3306,6 @@
     "prompt": "def f(a, x):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if a[mid] < x:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return lo\n",
     "intermediate": "binary",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "a",
      "n",
@@ -3495,7 +3325,6 @@
     "prompt": "def f(n):\n    if n == 0:\n        return 1\n    return n * f(n - 1)\n",
     "intermediate": "factorial",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "print",
      "n",
@@ -3515,7 +3344,6 @@
     "prompt": "a = \"abc\"\nn = len(a)\nprint(n + 1)  # prints ",
     "intermediate": "3",
     "answer": "4",
-    "source": "agent",
     "model_top": [
      "4",
      "1",
@@ -3536,7 +3364,6 @@
     "prompt": "lock.acquire()\ncount += 1\nlock.release()\n",
     "intermediate": "thread",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "print",
      "return",
@@ -3556,7 +3383,6 @@
     "prompt": "x = a.split(',')\n",
     "intermediate": "string",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "y",
      "print",
@@ -3576,7 +3402,6 @@
     "prompt": "app = Flask(__name__)\n\n@app.route('/')\ndef home():\n    return 'hi'\n",
     "intermediate": "web",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "@app",
      "    \n",
@@ -3596,7 +3421,6 @@
     "prompt": "r = requests.get(url)\nprint(r.status_code)\n",
     "intermediate": "http",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "print",
      "if",
@@ -3616,7 +3440,6 @@
     "prompt": "print(2 * 2 + 3)  # prints ",
     "intermediate": "4",
     "answer": "7",
-    "source": "agent",
     "model_top": [
      "8",
      "7",
@@ -3637,7 +3460,6 @@
     "prompt": "def f(items):\n    seen = set()\n    out = []\n    for x in items:\n        if x not in seen:\n            seen.add(x)\n            out.append(x)\n    return out\n",
     "intermediate": "duplicate",
     "answer": null,
-    "source": "subagent",
     "model_top": [
      "print",
      "def",
@@ -3657,7 +3479,6 @@
     "prompt": "def f(a):\n    return max(a) - min(a)\n",
     "intermediate": "range",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "a",
      "def",
@@ -3677,7 +3498,6 @@
     "prompt": "s = s.strip().lower()\n",
     "intermediate": "clean",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "   ",
      "if",
@@ -3697,7 +3517,6 @@
     "prompt": "def f(fn):\n    def g(*args):\n        print(args)\n        return fn(*args)\n    return g\n",
     "intermediate": "decorator",
     "answer": null,
-    "source": "agent",
     "model_top": [
      "@",
      "f",

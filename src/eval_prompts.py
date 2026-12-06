@@ -19,9 +19,16 @@ import math
 
 import torch
 
-from .check_prompts import word_key
 from .jlens import JLens
-from .model import residuals
+from .model import DATA, residuals
+
+PROMPT_DIR = DATA / "prompts"   # pass_at_k.json and swap.json, built by src/prep/check_prompts.py
+DOMAINS = ("wiki", "stories", "python")
+
+
+def word_key(text: str) -> str:
+    """Pass@k compares tokens ignoring case and surrounding space."""
+    return text.strip().lower()
 
 BAND = list(range(9, 23))  # the paper's workspace band (38-92% of depth), scaled to 24 blocks
 KS = (1, 5, 10, 50)
